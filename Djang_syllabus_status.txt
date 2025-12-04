@@ -1,0 +1,39 @@
+Django class syllabus covered :
+Section 1:Installation and setup
+	1. Django Overview
+	2. Django Installation
+	3. Creating a Project
+	4. Usage of Project in depth Discussion
+	5. Creating an Application
+	6. Understanding Folder Structure
+	7. Creating a Hello World Page
+
+
+Section 2: Database and view
+	1. Requests and Responses
+	2. Models and Admin Page
+	3. Creating a Super User
+	4. Views and Templates
+	
+Section 3: Static files
+	1. Forms and Generic Views
+	2. Static Files and Setting File Update
+	3. Customizing the Admin Page
+	
+section 4: RestAPI
+	1. What is API?
+	2. Overview about REST API
+	3. Implementing in Django
+	
+Syllabus pending:
+Creating end-to-end Django process:
+Topics:
+	1. Project Specs
+	2. Writing a Database
+	3. Models, Designing and Migrations
+	4. View and Display
+	5. Search Options
+	6. Accounts and Authentication
+	7. Contact Enquiries
+	8. Dynamic Page Handling
+	9. Django Deployment

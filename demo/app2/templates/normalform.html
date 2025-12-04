@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>normal</title>
+</head>
+<body>
+    <h1>Form submit successfully</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+        </tr>
+        {% for emp in data %}
+        <tr>
+            <td> {{emp.name}} </td>
+            <td> {{emp.age}} </td>
+            <td> {{emp.email}} </td>
+        </tr>
+
+    
+    
+        {% endfor %}
+    </table>
+
+</body>
+</html>

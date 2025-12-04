@@ -1,0 +1,4150 @@
+#django Teaching syllabus topics:
+
+SECTION:I
+**************
+
+1.Django overview:
+---------------------------
+	Django is a Python framework that makes it easier to create web sites using Python.
+
+	Django takes care of the difficult stuff so that you can concentrate on building your web applications.
+
+	Django emphasizes reusability of components, also referred to as DRY (Don't Repeat Yourself), and comes with ready-to-use features like login system, 
+	database connection and CRUD operations (Create Read Update Delete).
+
+	Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers,
+	it takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel. It’s free and open source.
+	
+	=> very fast --Django was designed to help developers take applications from concept to completion as quickly as possible.
+	=>super secure --Django takes security seriously and helps developers avoid many common security mistakes.
+	=>scalable --Some of the busiest sites on the web leverage Django’s ability to quickly and flexibly scale.
+
+2.Django Installation:
+-------------------------------
+	=>To install Django, you can use Python's package manager, pip. Make sure you have Python installed on your system before proceeding. 
+	Here are the steps to install Django:
+
+	=>Open a Command Prompt or Terminal: Depending on your operating system, open a command prompt or terminal window.
+
+	=>Create a Virtual Environment (optional but recommended): It's a good practice to create a virtual environment for your Django projects to isolate their dependencies.
+	To create a virtual environment, use the following command:
+
+	"python -m venv myenv"
+	
+	note:Replace myenv with the name you want to give to your virtual environment.
+    
+	Activate the Virtual Environment:
+
+	On Windows:
+
+	myenv\Scripts\activate
+	
+	On macOS and Linux:
+
+	source myenv/bin/activate
+	
+	=>Install Django: Once your virtual environment is activated, you can use pip to install Django:
+
+	"pip install Django"
+
+	This command will download and install the latest version of Django and its dependencies.
+
+	=>Verify Installation: You can verify that Django is installed correctly by running the following command:
+
+	"python -m django --version"
+	This should display the installed Django version, confirming that it's successfully installed.
+	
+3.Creating a Django Project:
+----------------------------------------
+	=> Create a Django Project (optional): If you want to create a new Django project, you can use the following command:
+
+	"django-admin startproject projectname"
+
+	=> Replace projectname with the name of your Django project.
+
+	=> Run a Development Server (optional): If you've created a Django project and want to start the development server, navigate to your project's directory and run:
+
+	"python manage.py runserver"
+	
+	=> This will start the development server, and you can access your Django application by opening a web browser and going to http://127.0.0.1:8000/. by default
+
+	=> if we want to run the django project we can by calling "python manage.py runserver <different port number>" like "python manage.py runserver 8080" so the 
+	server will run at  "http://127.0.0.1:8080/. "
+	
+	note: Remember that it's a good practice to manage your project's dependencies in a requirements.txt file if you're working on a larger project. 
+	You can use pip freeze > requirements.txt to generate this file, and others can then use it to install the same dependencies when working on your project.
+	
+4.Usage of Project in depth Discussion:
+---------------------------------------------------------
+
+5.Creating an Application:
+-------------------------------------
+
+	=>Navigate to Your Project Directory: Move to the directory of your Django project using the cd command:
+
+	"cd projectname"
+
+	=>Create a New App: To create a new app within your Django project, use the following command:
+
+	"python manage.py startapp appname"
+
+	=> Replace appname with the name of your app. This command will generate the necessary directory structure and files for your app.
+
+
+	=> Configure Your App in settings.py: Open the settings.py file in your project directory (inside the projectname folder) and 
+	add your app to the INSTALLED_APPS list. 
+	This informs Django about the existence of your app.
+"
+	INSTALLED_APPS = [
+		# ...
+		'appname',
+	]
+"
+
+	=>Define Models: In your app's models.py file, define the data models that your app will use. Django's Object-Relational Mapping 
+	(ORM) makes it easy to work with databases.
+
+"
+	# appname/models.py
+	from django.db import models
+
+	class YourModel(models.Model):
+		field1 = models.CharField(max_length=100)
+		field2 = models.IntegerField()
+
+		def __str__(self):
+			return self.field1	
+"
+	=>Create Migrations: Run the following command to create database migrations for your app's models:
+
+
+	"python manage.py makemigrations appname"
+
+
+	=>Apply Migrations: Apply the migrations to create database tables for your app:
+
+	"python manage.py migrate"
+
+
+	=> Create Views, Templates, and URLs: Create views, templates, and define URLs for your app to handle user interactions.
+	This involves creating views in your app's views.py, templates in a templates folder inside your app directory, 
+	and defining URLs in your app's urls.py file.
+
+	=> Connect URLs to Your App: In your project's urls.py, include the URLs of your app by using the include function.
+
+# projectname/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('appname/', include('appname.urls')),  # Include app-specific URLs here
+]
+
+
+	=> Run the Development Server: Start the Django development server to test your app:
+
+python manage.py runserver
+
+	=>Access Your App: Open a web browser and navigate to "http://localhost:8000/appname/" (replace appname with your app's name) to
+ see your app in action.
+
+	=>That's it! You've successfully created and integrated an app into your Django project. You can continue to develop your 
+app by adding more views, templates, and functionality as needed.
+
+6.Understanding the Folder Structure:
+------------------------------------------------------
+
+Django Project Folder Structure:
+----------------------------------------------
+	=>In a Django project, the project folder, often referred to as the project directory or project root directory, 
+	is the main directory where you organize and structure your entire Django application. This folder contains various 
+	configuration files, settings, and subdirectories that make up your Django project.
+
+	=>Here's an explanation of the contents you typically find in a Django project folder
+
+Project Configuration Files:
+-------------------------------------
+	manage.py: This is a command-line utility that allows you to interact with your Django project. You can use it to run
+	development servers, create database 	tables, run tests, and perform various other administrative tasks.
+	
+Project Settings:
+-----------------------
+	settings.py: This file contains the configuration settings for your Django project. You define database connections, middleware,
+	installed apps, templates, 	and various other project-wide settings in this file.
+
+Application Initialization:
+---------------------------------
+	=> In a Django project, wsgi.py is a Python script that serves as the entry point for running your Django application using the 
+	WSGI (Web Server Gateway Interface) 	protocol. WSGI is a standard interface between web servers and web
+	applications or frameworks in the Python ecosystem.	It allows web servers to communicate 
+	with Python web applications, making it possible to deploy Django applications on various web servers.
+	
+	=>The wsgi.py script is responsible for initializing your Django application. It does this by setting up the necessary environment variables, loading your project's
+	settings (from settings.py), and creating a WSGI application object.
+	
+	=> The WSGI application object is a Python callable (usually a function or object with a __call__ method) that takes two arguments: environ 
+	(a dictionary containing HTTP request information) and start_response (a function used to send HTTP response headers).
+	The WSGI application is responsible 	for handling incoming HTTP requests, processing them, and returning appropriate HTTP responses.
+	
+	=> When a web server receives an HTTP request, it forwards the request to the WSGI application created in wsgi.py. 
+	The WSGI application processes the request	and generates an HTTP response, which is then sent back to the web server
+	and ultimately to the client.
+	
+	=> When you deploy your Django application, you typically configure a web server to use wsgi.py as the entry point for handling HTTP requests. 
+	The web server communicates with the WSGI application defined in wsgi.py, allowing your Django application to serve web requests.
+	
+ASGI Application Object: 
+------------------------------------
+	=> The ASGI application object is a Python callable (usually an instance of an ASGI framework or application) that takes an asgi dictionary containing
+	information about the communication channel and the protocol being used (e.g., HTTP or WebSockets). The ASGI application
+	is responsible for handling 	incoming ASGI events and generating appropriate responses.
+	
+	=> Server Communication: When you deploy a Django application using ASGI, you typically use an ASGI-compatible 
+	web server or application server,	such as Daphne, Uvicorn, or Hypercorn. The asgi.py script communicates with this server,
+	forwarding ASGI events to the ASGI application and routing responses	back to the server.
+	
+	=> Concurrency and Asynchronous Handling: ASGI applications can handle multiple requests concurrently, 
+	thanks to their asynchronous nature. 
+	This makes ASGI suitable for real-time applications and scenarios where you need to manage multiple connections simultaneously.
+	
+URL Patterns:
+--------------------
+	=> In a Django project, the urls.py file is a fundamental component used for URL routing and defining the URL patterns that map to different views and
+	functionalities within your application. It is responsible for mapping incoming HTTP requests to the appropriate view functions, 
+	allowing Django to determine how to respond to each request.
+	
+	=>Overview of urls.py:
+	
+	URL Patterns:    The main purpose of the urls.py file is to define URL patterns or routes for your application. Each URL pattern specifies a 
+	URL path and associates it with a view function or class-based view. When a user visits a specific URL on your website, 
+	Django uses the URL patterns defined in urls.py to determine which view should handle the request.
+	
+	Mapping URLs to Views:     URLs are defined using regular expressions (regex) or string patterns in the urls.py file. These patterns 
+	can capture variable values from the URL and pass them as arguments to the associated view functions.
+
+	Namespaces and URL Naming:    You can assign names to your URL patterns using the name argument. This allows you to reference 
+	URLs in your templates and code using the names rather than hardcoding the URLs, making your application more maintainable. 
+	For example, name='home' and name='article_detail' in the above example
+	
+	Include Function:    In larger Django projects, you may organize your URL patterns into multiple urls.py files.
+	You can use the include function to include URL patterns from other urls.py files. This helps keep your project's 
+	URL routing organized and modular.
+	
+Application Initialization:
+-----------------------------------
+	In a Django project, the __init__.py file is used to indicate that a directory should be treated as a Python package. 
+	While Django projects typically do not require you to create or modify __init__.py files explicitly for most parts of your project, 
+	there are some specific cases where you might encounter __init__.py files in your project structure or use them for certain purposes.
+
+Django application folder structure:
+--------------------------------------------------
+	=> In a Django project, each Django application follows a specific folder structure. The purpose of this structure is to organize your 
+	code and resources efficiently. Here's a typical Django app folder structure:
+	
+	__init__.py: This is an empty Python file that indicates that the directory should be treated as a Python package. 
+	It's used to import modules and resources from the app.
+
+	admin.py: This file is used to define the admin interface for your app's models. You can register models here 
+	to make them accessible via the Django admin site.
+
+	apps.py: This file contains app-specific configuration settings. You can customize the app's configuration, 
+	such as its name and label, in this file.
+
+	migrations/: This directory stores database migration files created by Django when you make changes to your app's models. 
+	These migrations are used to update the database schema.
+
+	models.py: This is where you define your app's data models. Models are used to define the structure of database tables and 
+	represent the data your app will work with.
+
+	tests.py: You can write test cases for your app's functionality in this file. Django provides a testing framework to help you write and run tests.
+
+	views.py: This file is where you define the views that handle HTTP requests and generate HTTP responses for your app.
+	Views control the logic and presentation of web pages.
+
+	templates/: This directory is used to store HTML template files that define the structure and layout of the web pages rendered by your app's views. 
+	Templates can be organized into subdirectories named after the app for better organization.	
+
+7.Creating a Hello World page:
+--------------------------------------------
+
+
+SECTION:2: DATABASE AND VIEWS:
+---------------------------------------------------------
+
+1.Requests and Responses:
+----------------------------------------
+	=> In Django, handling HTTP requests and generating HTTP responses is a fundamental part of building web applications. 
+	Django provides a powerful and flexible framework for working with requests and responses. Here's an overview of
+	how requests and responses work in 
+	
+	=> URL Routing: When a user makes an HTTP request to your Django application, Django's URL dispatcher is responsible for routing the request to the 
+	appropriate view function based on the URL path. URL routing is defined in the app's urls.py file.
+	
+	=> View Functions: View functions are Python functions that handle incoming HTTP requests and generate HTTP responses.
+	They are responsible for processing the request, performing necessary operations (e.g., querying a database), and returning a response
+	
+	=> Request Object: The request object is an instance of HttpRequest provided to view functions as an argument. 
+	It contains information about the incoming request, including headers, method (GET, POST, etc.), GET and POST data, and more.
+	
+	Generating Responses:
+	---------------------------------
+	HttpResponse:      The most common way to generate an HTTP response in Django is by using the HttpResponse class. 
+	You create an HttpResponse object and pass it the content you want to send in the response. You can also set HTTP
+	headers and status codes as needed.
+	
+	from django.http import HttpResponse
+
+	def my_view(request):
+		response = HttpResponse("Hello, World!", content_type="text/plain")
+		response.status_code = 200
+		response['Custom-Header'] = 'Header Value'
+		return response
+
+	
+	Rendered Templates:       Often, you want to render HTML templates and return them as responses.
+	Django provides the render function to simplify this process. 
+	You define HTML templates using Django's template language and then render them with context data to generate dynamic HTML.
+	
+	from django.shortcuts import render
+
+	def my_view(request):
+		context = {'variable': 'value'}
+		return render(request, 'template_name.html', context)
+
+	
+	JSON Responses:     When working with AJAX or building APIs, you often need to return JSON responses. 
+	You can use Django's JsonResponse class to create JSON responses easily.
+	
+	from django.http import JsonResponse
+
+	def json_view(request):
+		data = {'key': 'value'}
+		return JsonResponse(data)
+		
+	(if user model data)
+	def user_view(request):
+		#sending the jsonresponse:
+		user_data = User.objects.all().values()
+		print(user_data)
+		#we
+		return  JsonResponse(user_data[0],safe=False)
+
+	
+	Redirects: To redirect users to another URL, you can use the redirect function.
+	
+	from django.shortcuts import redirect
+
+	def redirect_view(request):
+		return redirect('new_url')
+	
+	ex:
+	
+	def redirect_urls(request):
+		return redirect("http://localhost:8080/token/userdetails")
+	
+	
+	TemplateResponse:
+
+	Purpose: Renders a template and returns an HttpResponse.
+	Usage: Allows you to render HTML templates with context data.
+	
+	Example:
+
+	from django.template.response import TemplateResponse
+
+	def my_template_view(request):
+		context = {'name': 'John Doe'}
+		return TemplateResponse(request, 'my_template.html', context)
+		
+	
+	=> In Django, the FileResponse class is used to efficiently serve files as HTTP responses. This is particularly useful when 
+	you want to serve files, such as images, 	PDFs, or other downloadable content, from your Django application. 
+	FileResponse allows you to stream the file to the	client without loading the entire file into memory,  making it suitable for large files.
+	from django.http import FileResponse
+
+	def serve_file(request):
+		# Specify the file path
+		file_path = '/path/to/your/file.pdf'
+
+		# Create a FileResponse with the file path
+		response = FileResponse(open(file_path, 'rb'))
+
+		# Optionally, set response headers
+		response['Content-Type'] = 'application/pdf'  # Set the content type
+		response['Content-Disposition'] = 'attachment; filename="your_file.pdf"'  # Set the file name seen by the user
+
+		return response
+
+
+	Here's how you can use FileResponse in Django:
+	Create a view that uses FileResponse to serve the file. You'll need to specify the file's path and, optionally, set additional response headers.
+	
+	from django.http import FileResponse
+	
+	def serve_file(request):
+		# Specify the file path
+		file_path = '/path/to/your/file.pdf'
+
+		# Create a FileResponse with the file path
+		response = FileResponse(open(file_path, 'rb'))
+
+		# Optionally, set response headers
+		response['Content-Type'] = 'application/pdf'  # Set the content type
+		response['Content-Disposition'] = 'attachment; filename="your_file.pdf"'  # Set the file name seen by the user
+
+		return response
+
+	
+	
+	In Django, the FileResponse class is used to efficiently serve files as HTTP responses. This is particularly useful when you want to serve files, 
+	such as images, PDFs, or other downloadable content, from your Django application. FileResponse allows you to stream the file to the client
+	 without loading the entire file into memory, making it suitable for large files.
+
+	Here's how you can use FileResponse in Django:
+
+	Import the necessary modules:
+
+	from django.http import FileResponse
+	Create a view that uses FileResponse to serve the file. You'll need to specify the file's path and, optionally, set additional response headers.
+	def serve_file(request):
+		# Specify the file path
+		file_path = '/path/to/your/file.pdf'
+
+		# Create a FileResponse with the file path
+		response = FileResponse(open(file_path, 'rb'))
+
+		# Optionally, set response headers
+		response['Content-Type'] = 'application/pdf'  # Set the content type
+		response['Content-Disposition'] = 'attachment; filename="your_file.pdf"'  # Set the file name seen by the user
+
+		return response
+
+	=> In the example above:
+
+	file_path should point to the location of the file you want to serve.
+	open(file_path, 'rb') opens the file in binary read mode for efficient streaming.
+	Content-Type is set to specify the type of content being served (e.g., 'application/pdf' for PDF files).
+	Content-Disposition is used to suggest how the browser should handle the file. In this case, 'attachment' suggests that the file should be 
+	treated as an attachment, and 'filename' specifies the name of the downloaded file.
+
+	example:
+	from django.http import FileResponse
+
+
+	def serve_file(request):
+		# Specify the file path
+		file_path = '/home/user/Pictures/shiva/shiva4.jpg'
+
+		# Create a FileResponse with the file path
+		response = FileResponse(open(file_path, 'rb'))
+
+		# Optionally, set response headers
+		response['Content-Type'] = 'application/jpg'  # Set the content type
+		response['Content-Disposition'] = 'attachment; filename="shiva_pics.jpg"'  # Set the file name seen by the user
+
+		return response
+	
+	
+	Requests:
+
+	from django.shortcuts import render
+	from rest_framework.decorators import api_view
+	from rest_framework.response import Response
+	from .models import Person
+
+	@api_view(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'])
+	# Create your views here.
+	def person(request):
+		if request.method == 'GET':
+			person_records = Person.objects.all().values()
+			return Response({'person_data':person_records})
+		elif request.method=='POST':
+			return Response({'msg': 'POST request received successfully'})
+		elif request.method=='PUT':
+			print(request.data)
+			return Response({'msg': 'PUT request received successfully'})
+		elif request.method=='PATCH':
+			return Response({'msg': 'PATCH request received successfully'})
+		elif request.method=='DELETE':
+			return Response({'msg': 'DELETE request received successfully'})
+
+
+	example:  without using any restframework basis django CRUD operations
+
+	@csrf_exempt
+	def ProductChange(request):
+		if request.method == 'GET':
+			data = Product.objects.all().values()
+			#data = Product.objects.all().values('id', 'name')
+			#data = Product.objects.filter(id=2).values()
+			result = []
+			for i in data:
+				result.append(i)
+			print(result)
+			return JsonResponse({"status":True, 'data':result})
+		elif request.method == 'POST':
+			#to fetch the from your request
+			data = json.loads(request.body)
+			print(data)
+			Product.objects.create(
+				name = data['name'],
+				price = data['price']
+			)
+			return JsonResponse({"status": True, 'data': data})
+		elif request.method == 'PATCH':
+			data = json.loads(request.body)
+			print(data)
+			#this first() will extract first instance instead queryset
+			update_data = Product.objects.filter(id=data['id']).first()
+
+			update_data.name = data['name']
+			update_data.price = data['price']
+			update_data.save()
+
+			u_data = Product.objects.filter(id=data['id']).values()
+
+			print(u_data)
+			return JsonResponse({"status": True, 'data':u_data[0]} )
+
+		elif request.method == 'DELETE':
+			data = json.loads(request.body)
+			print(data)
+			delete_data = Product.objects.filter(id=data['id']).first()
+			delete_data.delete()
+
+			return JsonResponse({"status": True, 'data': 'deleted successfully'})
+
+
+
+2.Models and Admin page:
+--------------------------------------
+
+Models:
+-----------
+	=>In Django, models are a fundamental component of the Object-Relational Mapping (ORM) system. Models define the structure of your application's
+	database tables and provide an abstraction layer for working with the database. They allow you to work with data in a more Pythonic way, 
+	using Python classes and objects instead of writing raw SQL queries.
+	
+	=>Creating a Model Class: To define a model, you create a Python class that inherits from django.db.models.Model. 
+	This class represents a database table, 	and each attribute (field) in the class corresponds to a column in the table.
+	
+	ex:
+		from django.db import models
+
+		class Person(models.Model):
+			first_name = models.CharField(max_length=30)
+			last_name = models.CharField(max_length=30)
+			age = models.IntegerField()
+
+
+Fields:
+---------
+
+=>In Django, models are used to define the structure of your database tables. Each model class corresponds to a table, 
+and the fields in the model define the columns in that table. Here's an overview of common field types you can use in Django models:
+
+1. **CharField**:
+   - Purpose: Used for short text fields (e.g., names, titles).
+   - Parameters: `max_length` to specify the maximum number of characters.
+   - Example:
+     ```python
+     title = models.CharField(max_length=100)
+     ```
+
+2. **TextField**:
+   - Purpose: Used for longer text fields (e.g., descriptions, comments).
+   - Parameters: None, but can use `max_length` for database optimization.
+   - Example:
+     ```python
+     description = models.TextField()
+     ```
+
+3. **IntegerField**:
+   - Purpose: Used for integer values.
+   - Parameters: Optional `choices` for predefined choices, `default` for a default value.
+   - Example:
+     ```python
+     age = models.IntegerField()
+     ```
+
+4. **FloatField**:
+   - Purpose: Used for floating-point numbers.
+   - Parameters: Optional `default` for a default value.
+   - Example:
+     ```python
+     price = models.FloatField()
+     ```
+
+5. **DateField**:
+   - Purpose: Used for date values.
+   - Parameters: `auto_now` and `auto_now_add` for automatic date handling, `default` for a default value.
+   - Example:
+     ```python
+     birthdate = models.DateField()
+     ```
+
+6. **TimeField**:
+   - Purpose: Used for time values.
+   - Parameters: `auto_now` and `auto_now_add` for automatic time handling, `default` for a default value.
+   - Example:
+     ```python
+     appointment_time = models.TimeField()
+     ```
+
+7. **DateTimeField**:
+   - Purpose: Used for date and time values.
+   - Parameters: `auto_now` and `auto_now_add` for automatic datetime handling, `default` for a default value.
+   - Example:
+     ```python
+     created_at = models.DateTimeField(auto_now_add=True)
+     ```
+
+8. **BooleanField**:
+   - Purpose: Used for boolean values (True/False).
+   - Parameters: `default` for a default value.
+   - Example:
+     ```python
+     is_active = models.BooleanField(default=True)
+     ```
+
+9. **EmailField**:
+   - Purpose: Used for email addresses.
+   - Parameters: `max_length` for the maximum length of the email.
+   - Example:
+     ```python
+     email = models.EmailField(max_length=100)
+     ```
+
+10. **URLField**:
+    - Purpose: Used for URLs.
+    - Parameters: `max_length` for the maximum length of the URL.
+    - Example:
+      ```python
+      website = models.URLField(max_length=200)
+      ```
+
+11. **ImageField** and **FileField**:
+    - Purpose: Used for uploading images or files.
+    - Parameters: `upload_to` to specify the upload directory, `null` and `blank` for allowing empty values.
+    - Example:
+      ```python
+      image = models.ImageField(upload_to='images/')
+      document = models.FileField(upload_to='documents/', null=True, blank=True)
+      ```
+
+12. **ForeignKey**:
+    - Purpose: Used to establish a many-to-one or one-to-one relationship with another model.
+    - Parameters: `to` to specify the related model, `on_delete` to specify behavior when the related object is deleted.
+    - Example:
+      ```python
+      class Author(models.Model):
+          name = models.CharField(max_length=100)
+
+      class Book(models.Model):
+          title = models.CharField(max_length=100)
+          author = models.ForeignKey(Author, on_delete=models.CASCADE)
+
+      ```
+
+=>In this example, we have two models: Author and Book. The Book model has a foreign key field author that establishes the one-to-many 
+relationship with the Author model. This means that one author can be associated with multiple books, but each book is
+ associated with one author.
+
+This will create the necessary database tables for the Author and Book models.
+
+Creating related records:
+-----------------------------------
+
+# Create an author instance
+author = Author.objects.create(name="John Doe")
+
+# Create book instances linked to the author
+book1 = Book.objects.create(title="Book 1", author=author)
+book2 = Book.objects.create(title="Book 2", author=author)
+
+=> This associates the Author instance with two Book instances.
+
+
+Accessing related records:
+--------------------------------------
+
+From Author to Book:
+-------------------------------
+
+author = Author.objects.get(name="John Doe")
+books_by_author = author.book_set.all()
+
+The book_set attribute is automatically created by Django for the reverse relationship from Author to Book. It allows you to access
+ all books associated with a specific author.
+
+From Book to Author:
+-------------------------------
+book = Book.objects.get(title="Book 1")
+author_of_book = book.author
+
+ Book.objects.filter(id=2).values('author__name')
+
+
+
+=> The author attribute in the Book model allows you to access the author associated with a specific book.
+
+Deleting related records:
+-----------------------------------
+
+=> By default, on_delete=models.CASCADE is used in the ForeignKey field. This means that when an Author is deleted, 
+all associated Book records are also deleted. 
+You can customize this behavior by choosing a different option for on_delete.
+
+=> For example, if you want to set the author field in Book to None when the associated Author is deleted:
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(Author, on_delete=models.SET_NULL, null=True)
+    # Other book fields...
+
+	  
+13.In Django, the ManyToManyField is a field type used to represent a many-to-many relationship between two models.
+ Many-to-many relationships are common in relational databases and are used when multiple records in one table can be 
+ associated with multiple records in another table.
+
+#Here's how to use ManyToManyField in Django:
+ 
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+    # Other author fields...
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    authors = models.ManyToManyField(Author)
+    # Other book fields...
+
+=> In this example, we have two models: Author and Book. We want to establish a many-to-many relationship between them.
+ Each Book can have multiple Author instances, and each Author can be associated with multiple Book instances.
+ 
+Using the ManyToManyField:
+------------------------------------------
+Adding authors to a book:
+
+# Create a book instance
+book = Book.objects.create(title="Sample Book")
+
+# Create author instances
+author1 = Author.objects.create(name="Author 1")
+author2 = Author.objects.create(name="Author 2")
+
+# Add authors to the book using the ManyToManyField
+book.authors.add(author1, author2)
+
+
+Retrieving books by authors:
+-----------------------------------------
+
+# Get books by a specific author
+books_by_author1 = Book.objects.filter(authors__name="Author 1")
+
+# Get authors of a specific book
+book = Book.objects.get(title="Sample Book")
+authors_of_book = book.authors.all()
+
+Removing authors from a book:
+--------------------------------------------
+
+book.authors.remove(author1)#help to remove relationships  in between two models only not exactly the record
+#delete- will delete record from the original models
+
+=> The ManyToManyField handles the underlying database table for the many-to-many relationship, creating an intermediary table
+ that stores the relationships between Author and Book records.
+ 
+=> Accessing the reverse relationship:
+
+By default, Django creates a reverse relationship from Author to Book, allowing you to easily access the books associated with a specific author:
+
+author = Author.objects.get(name="Author 1")
+books_by_author1 = author.book_set.all()
+
+
+=> enhanced version of queries:
+
+from django.db.models import Avg, Count
+
+# Group books published after 2020 by genre and find average rating and book count
+genre_average_ratings = Book.objects.filter(pub_date__gte="2020-01-01").values('genre').annotate(
+    average_rating=Avg('rating'),
+    book_count=Count('id')
+)
+
+# Print results for each genre
+for genre in genre_average_ratings:
+    print(f"Genre: {genre['genre']} - Average Rating: {genre['average_rating']:.2f} ({genre['book_count']} books)")
+
+
+#real world example
+
+code:
+res1 = OrganistaionUserRespondentResponse.filterAll(user_assessment__id__in=data["team_assessment_id"], is_participant=True).values("assessment_question__attribute__attribute_name").annotate(rating=Avg('assessment_value'))
+
+response:
+<QuerySet [{'assessment_question__attribute__attribute_name': 'Prioritization', 'rating': 8.091468531468532}, {'assessment_question__attribute__attribute_name': 'Aspiration', 'rating': 7.473986013986014}, 
+{'assessment_question__attribute__attribute_name': 'Understanding', 'rating': 8.346829836829837}, {'assessment_question__attribute__attribute_name': 'Influence', 'rating': 5.817622377622378}, 
+{'assessment_question__attribute__attribute_name': 'Authenticity', 'rating': 6.414265734265734}, {'assessment_question__attribute__attribute_name': 'Concern', 'rating': 7.763286713286713}, 
+{'assessment_question__attribute__attribute_name': 'Context Sensitivity', 'rating': 7.911351981351982}, {'assessment_question__attribute__attribute_name': 'People Involvement', 'rating': 7.841561771561771}, 
+{'assessment_question__attribute__attribute_name': 'Appropriateness', 'rating': 7.646713286713287}, {'assessment_question__attribute__attribute_name': 'Acceptance', 'rating': 7.750955710955711}, 
+{'assessment_question__attribute__attribute_name': 'Planning', 'rating': 7.193543123543123}, {'assessment_question__attribute__attribute_name': 'Credibility', 'rating': 8.295431235431236}, 
+{'assessment_question__attribute__attribute_name': 'Empowerment', 'rating': 5.903799533799534}, {'assessment_question__attribute__attribute_name': 'Task Involvement', 'rating': 8.334358974358974}, 
+{'assessment_question__attribute__attribute_name': 'Optimization', 'rating': 7.20972027972028}, {'assessment_question__attribute__attribute_name': 'Outspokenness', 'rating': 6.664918414918415}, 
+{'assessment_question__attribute__attribute_name': 'Conviction', 'rating': 8.294032634032634}, {'assessment_question__attribute__attribute_name': 'Time sense', 'rating': 6.780256410256411}, 
+{'assessment_question__attribute__attribute_name': 'Involvement', 'rating': 8.082727272727272}, {'assessment_question__attribute__attribute_name': 'Urge to Learn', 'rating': 7.881981351981352}]>
+
+=>The ManyToManyField simplifies the management of many-to-many relationships in Django models, 
+making it easy to work with complex data structures involving multiple related objects.
+
+14.In Django, the OneToOneField is a field type used to establish a one-to-one relationship between two models. 
+This means that each record in one model is associated with exactly one record in another model.
+
+=> Here's how you can use OneToOneField in Django:
+
+=> Define the models for both sides of the relationship:
+
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    # Other person fields...
+
+class UserProfile(models.Model):
+    person = models.OneToOneField(Person, on_delete=models.CASCADE)
+    bio = models.TextField()
+    # Other user profile fields...
+
+=> In this example, we have two models: Person and UserProfile. We want to establish a one-to-one relationship between them.
+ Each Person will have exactly one associated UserProfile.
+ 
+Creating related records:
+----------------------------------
+# Create a person instance
+person = Person.objects.create(first_name="John", last_name="Doe")
+
+# Create a user profile instance linked to the person
+user_profile = UserProfile.objects.create(person=person, bio="A short bio.")
+
+=> This creates a Person record and associates it with a UserProfile.
+
+Accessing related records:
+-------------------------------------
+
+From Person to UserProfile:
+
+person = Person.objects.get(first_name="John")
+user_profile = person.userprofile
+
+From UserProfile to Person:
+
+user_profile = UserProfile.objects.get(bio="A short bio.")
+person = user_profile.person
+
+=> The OneToOneField creates a direct relationship between the two models, allowing you to access related records easily.
+
+Deleting related records:
+-----------------------------------
+
+=>By default, on_delete=models.CASCADE is used in the OneToOneField. This means that when a Person is deleted, the associated 
+UserProfile will also be deleted. You can customize this behavior by choosing a different option for on_delete.
+
+=>For example, if you want to set the person field in UserProfile to None when the associated Person is deleted:
+
+
+=>These are some of the most commonly used field types in Django models. Django provides many more field types and options for
+ customizing how your data is stored in the database. You can also create custom field types by subclassing `models.Field`.
+	
+	Creating Database Tables:
+		After defining your models, you need to create the corresponding database tables. Django provides a management command 
+		called makemigrations to generate migration files based on your model changes and a migrate command to apply those changes to the database.
+		
+		# Create migration files
+		python manage.py makemigrations
+
+		# Apply migrations to create database tables
+		python manage.py migrate
+
+
+	Working with Models:
+		Once you have created your models and database tables, you can interact with them using Django's database API.
+		
+	Creating Records: You can create new records (rows) in the database by creating instances of your model and saving them.
+
+	in python shell:	
+		person = Person(first_name='John', last_name='Doe', age=30)
+		person.save()
+
+	Querying Data: Django provides a powerful querying system (QuerySets) to retrieve data from the database. You can filter, order, and 
+	perform complex queries using the model's manager (usually called objects by default).
+	
+	in python shell:
+	
+		# Retrieve all people with age greater than 25
+		people = Person.objects.filter(age__gt=25)
+
+		# Retrieve a single person by their ID
+		person = Person.objects.get(pk=1)
+		
+	Updating and Deleting Records: You can update and delete records using methods like update() and delete().
+
+	in python shell:
+	
+		# Update a person's age
+		person.age = 31
+		person.save()
+
+		# Delete a person
+		person.delete()
+
+	Model Relationships: You can define relationships between models, such as one-to-many (ForeignKey) and many-to-many 
+	(ManyToManyField) relationships, to represent complex data structures.
+
+	ex:		
+		class Book(models.Model):
+			title = models.CharField(max_length=100)
+			authors = models.ManyToManyField('Author')
+
+		class Author(models.Model):
+			name = models.CharField(max_length=50)
+
+ORM queries on Django models datas:
+-------------------------------------------------------
+
+Orm queries and steps:
+---------------------------------
+Create blob & entry class in model.py
+
+from datetime import date
+
+from django.db import models
+
+
+class Blog(models.Model):
+    name = models.CharField(max_length=100)
+    tagline = models.TextField()
+
+    def __str__(self):
+        return self.name
+
+
+class Author(models.Model):
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+
+    def __str__(self):
+        return self.name
+
+
+class Entry(models.Model):
+    blog = models.ForeignKey(Blog, on_delete=models.CASCADE)
+    headline = models.CharField(max_length=255)
+    body_text = models.TextField()
+    pub_date = models.DateField()
+    mod_date = models.DateField(default=date.today)
+    authors = models.ManyToManyField(Author)
+    number_of_comments = models.IntegerField(default=0)
+    number_of_pingbacks = models.IntegerField(default=0)
+    rating = models.IntegerField(default=5)
+	created = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.headline
+
+Open shell:
+---------------- 
+
+from User.models import blog, entry, author
+
+b1=blog.objects.create(name ="xyz", tagline="testtag")
+
+A1=author.create(name="william")
+
+E1=entry.objects.create(headline="williambook")
+
+E1.authors.add(A1)
+
+E1.name="elmname"
+E1.save()
+Entry.objects.filter(id=1).values()
+Entry.objects.filter(name__startwith="elm").values()
+Entry.objects.filter(name__endswith="me").values()
+Entry.objects.filter(name__icontains="nam").values() #icontains ignore case sesitive
+Entry.objects.filter(id=1, name="elmname").values()
+
+
+Import datetime
+
+Entry.objects.filter(entrydt__gte=datetime.date.today()).values()
+
+Entry.objects.filter(entrydt__lte=datetime.date.today()).values()
+
+Entry.objects.filter(entrydt__year=2023).values()
+Entry.objects.filter(entrydt__month=3).values()
+Entry.objects.filter(entrydt__day=20).values()
+Entry.objects.filter(id__in=[4,8,3]).values()
+
+Entry.objects.filter(id__range=[1,3]).values()
+Entry.objects.filter(created__date__range=("2023-12-21","2023-12-22"))
+
+
+
+Entry.objects.all()[:2]
+Entry.objects.all()[1:5]
+Entry.objects.all()[1:4:5]
+Entry.objects.all().order_by("name")
+
+Entry.objects.get(headline__exact="Cat bites dog")
+
+Blog.objects.get(id__exact=14)  # Explicit form
+Blog.objects.get(id=14)  # __exact is implied
+
+
+Case-sensitive containment test. For example:(its not considering case sensitive)
+Entry.objects.get(headline__contains="Lennon")
+
+
+#filtering the data based on the  foreignkey reference
+Entry.objects.filter(blog__name="Beatles Blog")
+Blog.objects.filter(entry__headline__contains="Lennon")
+Blog.objects.filter(entry__authors__name="Lennon")
+
+#null data filtering through the null options:
+
+Blog.objects.filter(entry__authors__name__isnull=True)
+
+Blog.objects.filter(entry__authors__isnull=False, entry__authors__name__isnull=True)
+
+
+#first filter apply from those record second filter apply:
+Blog.objects.filter(entry__headline__contains="Lennon").filter(
+    entry__pub_date__year=2008
+)
+
+
+=>exclude blogs that contain both entries with “Lennon” in the headline and entries published in 2008:
+
+Blog.objects.exclude(
+    entry__headline__contains="Lennon",
+    entry__pub_date__year=2008,
+)
+
+
+=> Foreign Key based exclude operations using format:
+
+Product.objects.exclude(id=5).values()
+
+
+Blog.objects.exclude(
+    entry__in=Entry.objects.filter(
+        headline__contains="Lennon",
+        pub_date__year=2008,
+    ),
+)
+
+
+from django.db.models import F
+
+#comparing one field of a model to another field here-- number_of_comments  should be bigger than number_of_pingbacks  F-field
+
+Entry.objects.filter(number_of_comments__gt=F("number_of_pingbacks"))
+
+Entry.objects.filter(number_of_comments__gt=F("number_of_pingbacks") * 2)
+
+Entry.objects.filter(rating__lt=F("number_of_comments") + F("number_of_pingbacks"))
+
+=>#retrieve all the entries where the author’s name is the same as the blog name, we could issue the query:
+
+Entry.objects.filter(authors__name=F("blog__name"))
+
+=>#For date and date/time fields, you can add or subtract a timedelta object. The following would return all entries that were modified more than 3 days after they were published:
+
+from datetime import timedelta
+Entry.objects.filter(mod_date__gt=F("pub_date") + timedelta(days=3))
+
+Entry objects published in the same year as they were last modified:
+
+from django.db.models import F
+Entry.objects.filter(pub_date__year=F("mod_date__year"))
+
+#To find the earliest year an entry was published, we can issue the query:
+
+from django.db.models import Min
+Entry.objects.aggregate(first_published_year=Min("pub_date__year"))
+
+=> #This example finds the value of the highest rated entry and the total number of comments on all entries for each year:
+
+from django.db.models import OuterRef, Subquery, Sum
+
+>>> Entry.objects.values("pub_date__year").annotate(
+...     top_rating=Subquery(
+...         Entry.objects.filter(
+...             pub_date__year=OuterRef("pub_date__year"),
+...         )
+...         .order_by("-rating")
+...         .values("rating")[:1]
+...     ),
+...     total_comments=Sum("number_of_comments"),
+... )
+
+
+The pk lookup shortcut:
+
+Blog.objects.get(id__exact=14)  # Explicit form
+Blog.objects.get(id=14)  # __exact is implied
+Blog.objects.get(pk=14)  # pk implies id__exact
+
+
+The use of pk isn’t limited to __exact queries – any query term can be combined with pk to perform a query on the primary key of a model:
+
+# Get blogs entries with id 1, 4 and 7
+>>> Blog.objects.filter(pk__in=[1, 4, 7])
+
+# Get all blog entries with id > 14
+Blog.objects.filter(pk__gt=14)
+
+>>> Entry.objects.filter(blog__id__exact=3)  # Explicit form
+>>> Entry.objects.filter(blog__id=3)  # __exact is implied
+>>> Entry.objects.filter(blog__pk=3)  # __pk implies __id__exact
+
+#pk lookups also work across joins. For example, these three statements are equivalent:
+
+Entry.objects.filter(blog__id__exact=3)  # Explicit form
+Entry.objects.filter(blog__id=3)  # __exact is implied
+Entry.objects.filter(blog__pk=3)  # __pk implies __id__exact
+
+Escaping percent signs and underscores in LIKE statements¶
+The field lookups that equate to LIKE SQL statements (iexact, contains, icontains, startswith, istartswith, endswith and iendswith) 
+
+Entry.objects.filter(headline__contains="%")
+
+
+print([e.headline for e in Entry.objects.all()])
+print([e.pub_date for e in Entry.objects.all()])
+
+queryset = Entry.objects.all()
+print([p.headline for p in queryset])  # Evaluate the query set.
+print([p.pub_date for p in queryset])  # Reuse the cache from the evaluation.
+
+
+=>When QuerySets are not cached
+
+Querysets do not always cache their results. When evaluating only part of the queryset, the cache is checked, but if it is not populated 
+then the items returned by the subsequent query are not cached. Specifically, this means that limiting the queryset using an array 
+slice or an index will not populate the cache.
+
+=> #repeatedly getting a certain index in a queryset object will query the database each time:
+
+queryset = Entry.objects.all()
+print(queryset[5])  # Queries the database
+print(queryset[5])  # Queries the database again
+
+=>#if the entire queryset has already been evaluated, the cache will be checked instead:
+
+queryset = Entry.objects.all()
+>>> [entry for entry in queryset]  # Queries the database
+>>> print(queryset[5])  # Uses cache
+>>> print(queryset[5])  # Uses cache
+
+=> #Here are some examples of other actions that will result in the entire queryset being evaluated and therefore populate the cache:
+
+[entry for entry in queryset]
+bool(queryset)
+entry in queryset
+list(queryset)
+
+
+=>class KT(lookup)
+Represents the text value of a key, index, or path transform of JSONField. You can use the double underscore notation in lookup 
+to chain dictionary key and index transforms.
+
+from django.db import models
+
+class Dog(models.Model):
+    name = models.CharField(max_length=200)
+    data = models.JSONField(null=True)
+
+    def __str__(self):
+        return self.name
+
+Storing and querying for None
+-------------------------------------------
+=>As with other fields, storing None as the field’s value will store it as SQL NULL. While not recommended, it is possible to store JSON scalar null instead of SQL NULL by using Value(None, JSONField()).
+
+=>Whichever of the values is stored, when retrieved from the database, the Python representation of the JSON scalar null is the same as SQL NULL, i.e. None. Therefore, it can be hard to distinguish between them.
+
+=>This only applies to None as the top-level value of the field. If None is inside a list or dict, it will always be interpreted as JSON null.
+
+=>When querying, None value will always be interpreted as JSON null. To query for SQL NULL, use isnull:
+
+>>> Dog.objects.create(name="Max", data=None)  # SQL NULL.
+<Dog: Max>
+>>> Dog.objects.create(name="Archie", data=Value(None, JSONField()))  # JSON null.
+<Dog: Archie>
+>>> Dog.objects.filter(data=None)
+<QuerySet [<Dog: Archie>]>
+>>> Dog.objects.filter(data=Value(None, JSONField()))
+<QuerySet [<Dog: Archie>]>
+>>> Dog.objects.filter(data__isnull=True)
+<QuerySet [<Dog: Max>]>
+>>> Dog.objects.filter(data__isnull=False)
+<QuerySet [<Dog: Archie>]>
+
+=>Key, index, and path transforms:
+
+To query based on a given dictionary key, use that key as the lookup name:
+
+>>> Dog.objects.create(
+...     name="Rufus",
+...     data={
+...         "breed": "labrador",
+...         "owner": {
+...             "name": "Bob",
+...             "other_pets": [
+...                 {
+...                     "name": "Fishy",
+...                 }
+...             ],
+...         },
+...     },
+... )
+<Dog: Rufus>
+
+>>> Dog.objects.create(name="Meg", data={"breed": "collie", "owner": None})
+<Dog: Meg>
+>>> Dog.objects.filter(data__breed="collie")
+<QuerySet [<Dog: Meg>]>
+
+=>Multiple keys can be chained together to form a path lookup:
+
+>>> Dog.objects.filter(data__owner__name="Bob")
+<QuerySet [<Dog: Rufus>]>
+
+=>If the key is an integer, it will be interpreted as an index transform in an array:
+
+>>> Dog.objects.filter(data__owner__other_pets__0__name="Fishy")
+<QuerySet [<Dog: Rufus>]>
+If the key you wish to query by clashes with the name of another lookup, use the contains lookup instead.
+
+To query for missing keys, use the isnull lookup:
+
+>>> Dog.objects.create(name="Shep", data={"breed": "collie"})
+<Dog: Shep>
+>>> Dog.objects.filter(data__owner__isnull=True)
+<QuerySet [<Dog: Shep>]>
+
+
+from django.db.models.fields.json import KT
+>>> Dog.objects.create(
+...     name="Shep",
+...     data={
+...         "owner": {"name": "Bob"},
+...         "breed": ["collie", "lhasa apso"],
+...     },
+... )
+<Dog: Shep>
+>>> Dogs.objects.annotate(
+...     first_breed=KT("data__breed__1"), owner_name=KT("data__owner__name")
+... ).filter(first_breed__startswith="lhasa", owner_name="Bob")
+<QuerySet [<Dog: Shep>]>
+
+Containment and key lookups:
+--------------------------------------------
+
+Dog.objects.create(name="Rufus", data={"breed": "labrador", "owner": "Bob"})
+<Dog: Rufus>
+>>> Dog.objects.create(name="Meg", data={"breed": "collie", "owner": "Bob"})
+<Dog: Meg>
+>>> Dog.objects.create(name="Fred", data={})
+<Dog: Fred>
+>>> Dog.objects.filter(data__contains={"owner": "Bob"})
+<QuerySet [<Dog: Rufus>, <Dog: Meg>]>
+>>> Dog.objects.filter(data__contains={"breed": "collie"})
+
+=> contained_by:
+
+
+=> This is the inverse of the contains lookup - the objects returned will be those where the key-value pairs on the object are a subset of those in the value passed. For example:
+
+>>> Dog.objects.create(name="Rufus", data={"breed": "labrador", "owner": "Bob"})
+<Dog: Rufus>
+>>> Dog.objects.create(name="Meg", data={"breed": "collie", "owner": "Bob"})
+<Dog: Meg>
+>>> Dog.objects.create(name="Fred", data={})
+<Dog: Fred>
+>>> Dog.objects.filter(data__contained_by={"breed": "collie", "owner": "Bob"})
+<QuerySet [<Dog: Meg>, <Dog: Fred>]>
+>>> Dog.objects.filter(data__contained_by={"breed": "collie"})
+<QuerySet [<Dog: Fred>]>
+
+
+has_key
+------------
+=> Returns objects where the given key is in the top-level of the data. For example:
+
+>>> Dog.objects.create(name="Rufus", data={"breed": "labrador"})
+<Dog: Rufus>
+>>> Dog.objects.create(name="Meg", data={"breed": "collie", "owner": "Bob"})
+<Dog: Meg>
+>>> Dog.objects.filter(data__has_key="owner")
+<QuerySet [<Dog: Meg>]>
+
+
+has_keys
+--------------
+
+Returns objects where all of the given keys are in the top-level of the data. For example:
+
+>>> Dog.objects.create(name="Rufus", data={"breed": "labrador"})
+<Dog: Rufus>
+>>> Dog.objects.create(name="Meg", data={"breed": "collie", "owner": "Bob"})
+<Dog: Meg>
+>>> Dog.objects.filter(data__has_keys=["breed", "owner"])
+<QuerySet [<Dog: Meg>]>
+
+has_any_keys
+---------------------
+Returns objects where any of the given keys are in the top-level of the data. For example:
+
+>>> Dog.objects.create(name="Rufus", data={"breed": "labrador"})
+<Dog: Rufus>
+>>> Dog.objects.create(name="Meg", data={"owner": "Bob"})
+<Dog: Meg>
+>>> Dog.objects.filter(data__has_any_keys=["owner", "breed"])
+<QuerySet [<Dog: Rufus>, <Dog: Meg>]>
+
+Complex lookups with Q objects:
+-----------------------------------------------
+
+=> Keyword argument queries – in filter(), etc. – are “AND”ed together. If you need to execute more complex
+ queries (for example, queries with OR statements), you can use Q objects.
+ 
+ from django.db.models import Q
+
+Q(question__startswith="What")
+
+Q(question__startswith="Who") | Q(question__startswith="What")
+
+This is equivalent to the following SQL WHERE clause:
+
+WHERE question LIKE 'Who%' OR question LIKE 'What%'
+
+Q(question__startswith="Who") | ~Q(pub_date__year=2005)
+
+Poll.objects.get(
+    Q(question__startswith="Who"),
+    Q(pub_date=date(2005, 5, 2)) | Q(pub_date=date(2005, 5, 6)),
+)
+
+ roughly translates into the SQL:
+
+SELECT * from polls WHERE question LIKE 'Who%'
+    AND (pub_date = '2005-05-02' OR pub_date = '2005-05-06')
+
+# INVALID QUERY
+Poll.objects.get(
+    question__startswith="Who",
+    Q(pub_date=date(2005, 5, 2)) | Q(pub_date=date(2005, 5, 6)),
+)
+
+
+
+
+
+To filter records from a model in Django between two dates, you can use the `__range` lookup or the `__gte` (greater than or equal to) and `__lte` (less than or equal to) lookups, depending on your specific requirements. Here are examples of both methods:
+
+Assuming you have a model named `MyModel` with a field named `date_field` that represents the dates you want to filter:
+
+1. **Using `__range` Lookup**:
+
+   The `__range` lookup allows you to filter records that fall within a specified date range.
+
+   ```python
+   from datetime import date
+
+   start_date = date(2023, 1, 1)  # Replace with your start date
+   end_date = date(2023, 12, 31)  # Replace with your end date
+
+   records = MyModel.objects.filter(date_field__range=(start_date, end_date))
+   ```
+
+   This will retrieve records where the `date_field` falls within the specified date range.
+
+2. **Using `__gte` and `__lte` Lookups**:
+
+   Alternatively, you can use the `__gte` (greater than or equal to) and `__lte` (less than or equal to) lookups to achieve the same result:
+
+   ```python
+   from datetime import date
+
+   start_date = date(2023, 1, 1)  # Replace with your start date
+   end_date = date(2023, 12, 31)  # Replace with your end date
+
+   records = MyModel.objects.filter(date_field__gte=start_date, date_field__lte=end_date)
+   ```
+
+   This will also retrieve records where the `date_field` falls within the specified date range.
+
+Choose the method that best suits your needs. The first method using `__range` is often more concise for filtering within a date range, while the second method using `__gte` and `__lte` gives you more flexibility to specify exact boundaries.
+
+
+
+Admin panel:
+============
+
+from django.contrib import admin
+from .models import product,UserDetails,Address,Author,Books,Person,City,Blog,Entry
+
+class AddressAdmin(admin.ModelAdmin):
+   def userEmail(self,obj):
+      return obj.user_id.email
+      
+   list_display = ('city','state', 'user_id',"userEmail")
+   list_filter =("city","state")
+   search_fields=("city",)  
+   ordering=("state","city")
+   userEmail.admin_order_field="user_id__email"
+
+admin.site.register(product)
+admin.site.register(UserDetails)
+admin.site.register(Address,AddressAdmin)
+admin.site.register(Author)
+admin.site.register(Books)
+admin.site.register(Person)
+admin.site.register(City)
+admin.site.register(Blog)
+admin.site.register(Entry)
+
+
+Model Methods and Properties: You can define methods and properties in your model classes to add business logic and computed fields.
+	
+		class Person(models.Model):
+			first_name = models.CharField(max_length=30)
+			last_name = models.CharField(max_length=30)
+			age = models.IntegerField()
+
+		@property
+		def full_name(self):
+			return f"{self.first_name} {self.last_name}"
+			
+	we can access this with name of the model in shell queries:
+	
+	queryes
+	ex:
+	
+	person = Person.objects.get(id=1)
+
+	person.full_name  
+	
+	
+	You can define custom method on a model to row-level custom functionality to your objects. Whereas Manager methods are 
+	intended to do “table-wide” things.
+	
+	class Person(models.Model):
+    first_name = models.CharField(max_length=255)
+    last_name = models.CharField(max_length=255)
+    age = models.IntegerField()
+
+    def age_status(self):
+        if self.age:
+            if self.age < 18:
+                return "under age"
+            else:
+                return "adult"
+        else:
+            return "age is not defined"
+
+    @property
+    def full_name(self):
+        return '%s %s' % (self.first_name, self.last_name)
+		
+	calling the method and property in the python shell:
+		
+		person = Person.objects.get(id=1)
+
+		person.age_status()  # call method
+		person.full_name  # call property
+		
+	save() method is executed whenever an instance of a particular model is created either from admin interface or shell, save() method is run.
+
+	You can override save() function before storing the data in the database to add new data or remove some data to be stored in a database.
+	
+ex:	
+	from django.db import models
+	from django.utils.text import slugify 
+
+
+	class Post(models.Model):
+		title = models.CharField(max_length = 255)
+		slug = models.SlugField()
+	  
+		def save(self, *args, **kwargs):
+			self.slug = slugify(self.title)
+			super(Post, self).save(*args, **kwargs)
+	
+	save() method will execute when you update a single instance of model but not with update() bulk function.
+	
+	# execute save method
+	post = Post.objects.get(id=1) 
+	post.title = "apple" 
+	post.save()
+
+	# did’t execute save method
+	Post.objects.filter(id=1).update(title=“ilovedjango")
+	
+In Django, the `class Meta` inner class within a model definition is used to provide additional options and metadata about the model itself. 
+It allows you to configure various aspects of how Django handles the model and the database table associated with it. Here are some 
+common options that you can set within the `class Meta`:
+
+1. **db_table**:
+   - Purpose: Specifies the name of the database table to be used for the model.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         # Fields go here
+
+         class Meta:
+             db_table = 'custom_table_name'
+     ```
+
+2. **ordering**:
+   - Purpose: Defines the default ordering for query sets of this model.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         # Fields go here
+
+         class Meta:
+             ordering = ['field_name']
+     ```
+
+3. **verbose_name** and **verbose_name_plural**:
+   - Purpose: Customize the human-readable name of the model in the admin interface.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         # Fields go here
+
+         class Meta:
+             verbose_name = 'Custom Name'
+             verbose_name_plural = 'Custom Names'
+     ```
+
+4. **unique_together**:
+   - Purpose: Specifies a list of fields that must be unique together (composite unique constraint).
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         field1 = models.CharField(max_length=50)
+         field2 = models.CharField(max_length=50)
+
+         class Meta:
+             unique_together = ['field1', 'field2']
+     ```
+
+5. **indexes**:
+   - Purpose: Define custom database indexes for the model.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         field1 = models.CharField(max_length=50)
+         field2 = models.CharField(max_length=50)
+
+         class Meta:
+             indexes = [
+                 models.Index(fields=['field1']),
+                 models.Index(fields=['field2'], name='custom_field2_index'),
+             ]
+     ```
+
+6. **constraints**:
+   - Purpose: Define custom database constraints for the model.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         age = models.PositiveIntegerField()
+
+         class Meta:
+             constraints = [
+                 models.CheckConstraint(check=models.Q(age__gte=18), name='age_gte_18'),
+             ]
+     ```
+
+7. **permissions**:
+   - Purpose: Define custom permissions for the model.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         # Fields go here
+
+         class Meta:
+             permissions = [
+                 ("can_view_custom_model", "Can view custom model"),
+                 ("can_edit_custom_model", "Can edit custom model"),
+             ]
+     ```
+
+8. **abstract**:
+   - Purpose: Indicates whether the model is an abstract base class that should not be used to create database tables.
+   - Example:
+     ```python
+     class MyAbstractModel(models.Model):
+         # Fields and methods for a base class
+
+         class Meta:
+             abstract = True
+     ```
+
+These are some of the commonly used options within the `class Meta` of a Django model. They provide fine-grained control over various aspects 
+of how Django handles the model and its interaction with the database.
+
+In Django, you can use the `@property` decorator in a model to create computed properties or calculated fields that are based on the model's existing fields. 
+Computed properties are not stored in the database but are calculated on-the-fly when you access them. This can be useful for displaying
+ derived information or performing custom logic based on model data. Here's an example of how to use the `@property` decorator in a Django model (`models.py`):
+
+```python
+from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    quantity = models.PositiveIntegerField()
+
+    @property
+    def total_cost(self):
+        """
+        Calculate the total cost of the product.
+        """
+        return self.price * self.quantity
+```
+
+In this example, we have a `Product` model with fields for `name`, `price`, and `quantity`. We've added a `@property` method called `total_cost`, 
+which calculates the total cost of the product by multiplying the `price` and `quantity` fields together.
+
+You can access the `total_cost` property as if it were a regular field:
+
+```python
+product = Product.objects.get(pk=1)
+total_cost = product.total_cost  # This will calculate the total cost on-the-fly
+```
+
+The `@property` decorator allows you to encapsulate logic within your model and provide a more convenient interface for accessing 
+derived or calculated data. It's especially useful when you want to present additional information or perform custom 
+calculations based on your model's data without adding extra fields to the database.
+
+In Django's `models.py` file, you can define methods within your model classes to encapsulate logic related to the data stored in the model. These methods allow you to perform various operations on model instances, including data validation, data manipulation, and custom queries. Here are some common types of methods you can define in `models.py`:
+
+1. **Model Methods**:
+   - These methods operate on individual model instances.
+   - Example:
+     ```python
+     from django.db import models
+
+     class Person(models.Model):
+         first_name = models.CharField(max_length=30)
+         last_name = models.CharField(max_length=30)
+
+         def full_name(self):
+             return f"{self.first_name} {self.last_name}"
+     ```
+
+     In this example, the `full_name` method returns the full name of a `Person` instance.
+
+2. **Custom Query Methods**:
+   - These methods allow you to define custom queries on your model.
+   - Example:
+     ```python
+     from django.db import models
+
+     class Product(models.Model):
+         name = models.CharField(max_length=100)
+         price = models.DecimalField(max_digits=10, decimal_places=2)
+
+         @classmethod
+         def expensive_products(cls):
+             return cls.objects.filter(price__gt=100)
+     ```
+
+     The `expensive_products` method defines a custom query to retrieve products with prices greater than 100.
+
+3. **Data Validation Methods**:
+   - You can use these methods to validate data before saving it to the database.
+   - Example:
+     ```python
+     from django.db import models
+     from django.core.exceptions import ValidationError
+
+     class Task(models.Model):
+         title = models.CharField(max_length=100)
+         due_date = models.DateField()
+
+         def clean(self):
+             if self.due_date < timezone.now().date():
+                 raise ValidationError("Due date cannot be in the past.")
+     ```
+
+     The `clean` method checks if the due date is in the past and raises a validation error if it is.
+
+4. **Utility Methods**:
+   - These methods can perform various utility functions related to the model.
+   - Example:
+     ```python
+     from django.db import models
+     from datetime import datetime
+
+     class BlogPost(models.Model):
+         title = models.CharField(max_length=100)
+         pub_date = models.DateTimeField()
+
+         def is_published_today(self):
+             return self.pub_date.date() == datetime.now().date()
+     ```
+
+     The `is_published_today` method checks if a blog post was published on the current day.
+
+5. **Property Methods**:
+   - Use the `@property` decorator to create computed properties or calculated fields.
+   - Example:
+     ```python
+     from django.db import models
+
+     class UserProfile(models.Model):
+         user = models.OneToOneField(User, on_delete=models.CASCADE)
+         bio = models.TextField()
+
+         @property
+         def display_name(self):
+             return self.user.username
+     ```
+
+     The `display_name` property provides a user-friendly display name based on the associated `User` model's username.
+
+These are some common types of methods you can define in `models.py`. Methods in your models allow you to encapsulate
+ logic and operations related to your data, making your code more organized and maintainable.
+ 
+ In Django's `models.py` file, you can define methods within your model classes to encapsulate logic related to the data stored in the model. 
+ These methods allow you to perform various operations on model instances, including data validation, data manipulation, and custom queries. 
+ Here are some common types of methods you can define in `models.py`:
+
+1. **Model Methods**:
+   - These methods operate on individual model instances.
+   - Example:
+     ```python
+     from django.db import models
+
+     class Person(models.Model):
+         first_name = models.CharField(max_length=30)
+         last_name = models.CharField(max_length=30)
+
+         def full_name(self):
+             return f"{self.first_name} {self.last_name}"
+     ```
+
+     In this example, the `full_name` method returns the full name of a `Person` instance.
+
+2. **Custom Query Methods**:
+   - These methods allow you to define custom queries on your model.
+   - Example:
+     ```python
+     from django.db import models
+
+     class Product(models.Model):
+         name = models.CharField(max_length=100)
+         price = models.DecimalField(max_digits=10, decimal_places=2)
+
+         @classmethod
+         def expensive_products(cls):
+             return cls.objects.filter(price__gt=100)
+     ```
+
+     The `expensive_products` method defines a custom query to retrieve products with prices greater than 100.
+
+3. **Data Validation Methods**:
+   - You can use these methods to validate data before saving it to the database.
+   - Example:
+     ```python
+     from django.db import models
+     from django.core.exceptions import ValidationError
+
+     class Task(models.Model):
+         title = models.CharField(max_length=100)
+         due_date = models.DateField()
+
+         def clean(self):
+             if self.due_date < timezone.now().date():
+                 raise ValidationError("Due date cannot be in the past.")
+     ```
+
+     The `clean` method checks if the due date is in the past and raises a validation error if it is.
+
+4. **Utility Methods**:
+   - These methods can perform various utility functions related to the model.
+   - Example:
+     ```python
+     from django.db import models
+     from datetime import datetime
+
+     class BlogPost(models.Model):
+         title = models.CharField(max_length=100)
+         pub_date = models.DateTimeField()
+
+         def is_published_today(self):
+             return self.pub_date.date() == datetime.now().date()
+     ```
+
+     The `is_published_today` method checks if a blog post was published on the current day.
+
+5. **Property Methods**:
+   - Use the `@property` decorator to create computed properties or calculated fields.
+   - Example:
+     ```python
+     from django.db import models
+
+     class UserProfile(models.Model):
+         user = models.OneToOneField(User, on_delete=models.CASCADE)
+         bio = models.TextField()
+
+         @property
+         def display_name(self):
+             return self.user.username
+     ```
+
+     The `display_name` property provides a user-friendly display name based on the associated `User` model's username.
+
+These are some common types of methods you can define in `models.py`. Methods in your models allow you to encapsulate logic
+ and operations related to your data, making your code more organized and maintainable.
+ 
+ In Django models, you don't typically define constructors (i.e., `__init__` methods) explicitly in your model classes. Instead, Django provides a 
+ mechanism for creating and initializing model instances using keyword arguments when you save a new object or retrieve an existing one from the database. 
+ Django's models use a metaclass to automatically generate an `__init__` method for you.
+
+However, if you have a specific need to override the default constructor and perform custom initialization when creating instances of your model, 
+you can do so by overriding the `__init__` method in your model class. Keep in mind that when you override `__init__`, you should call the parent
+ class's `__init__` method to ensure that all necessary setup is performed.
+
+Here's an example of how to override the `__init__` method in a Django model:
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+
+    def __init__(self, *args, **kwargs):
+        super(MyModel, self).__init__(*args, **kwargs)
+
+        # Custom initialization logic here
+        # You can access fields like self.name and self.description
+```
+
+In the example above, we've overridden the `__init__` method of the `MyModel` class. We call the parent class's `__init__` method using `super()` to
+ ensure that Django's internal setup is performed. After that, you can add your custom initialization logic if needed.
+
+However, it's important to be cautious when overriding `__init__` in Django models. You should be aware of how this might affect other parts of Django,
+ such as form handling and database operations. In most cases, you can achieve the desired behavior by using signals, custom model methods, or 
+ other Django mechanisms without overriding `__init__`.
+
+If you find yourself needing custom initialization logic frequently, consider using Django's signals or custom model methods to encapsulate such
+ functionality in a more Django-friendly way.
+ 
+ In Django models, you can use various Python special or "magic" methods to define behavior for your models. These methods allow you to customize how instances of your model behave in different contexts, such as when they are created, saved, deleted, or displayed. Here are some of the most commonly used magic methods in Django models:
+
+1. `__str__`:
+   - Purpose: Defines the human-readable representation of the model instance.
+   - Example:
+     ```python
+     class Author(models.Model):
+         name = models.CharField(max_length=100)
+
+         def __str__(self):
+             return self.name
+     ```
+
+     This allows you to display the author's name when printing or displaying an `Author` instance.
+
+2. `__repr__`:
+   - Purpose: Defines the unambiguous string representation of the model instance, often used for debugging.
+   - Example:
+     ```python
+     class Author(models.Model):
+         name = models.CharField(max_length=100)
+
+         def __repr__(self):
+             return f"<Author: {self.name}>"
+     ```
+
+3. `__init__`:
+   - Purpose: Customizes the initialization of model instances.
+   - Example:
+     ```python
+     class Book(models.Model):
+         title = models.CharField(max_length=100)
+
+         def __init__(self, *args, **kwargs):
+             super().__init__(*args, **kwargs)
+             self.is_published = False
+     ```
+
+     This initializes the `is_published` attribute to `False` for all newly created `Book` instances.
+
+4. `save`:
+   - Purpose: Customizes the behavior when a model instance is saved.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         name = models.CharField(max_length=100)
+
+         def save(self, *args, **kwargs):
+             # Custom save logic
+             super().save(*args, **kwargs)
+     ```
+
+     You can add custom logic to run before or after saving a model instance.
+
+5. `delete`:
+   - Purpose: Customizes the behavior when a model instance is deleted.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         name = models.CharField(max_length=100)
+
+         def delete(self, *args, **kwargs):
+             # Custom delete logic
+             super().delete(*args, **kwargs)
+     ```
+
+     Similar to `save`, you can add custom logic before or after deleting a model instance.
+
+6. `__eq__` and `__ne__`:
+   - Purpose: Define how model instances are compared for equality and inequality.
+   - Example:
+     ```python
+     class MyModel(models.Model):
+         name = models.CharField(max_length=100)
+
+         def __eq__(self, other):
+             return self.name == other.name
+
+         def __ne__(self, other):
+             return self.name != other.name
+     ```
+
+     This allows you to compare two `MyModel` instances based on their `name` attribute.
+
+These are some of the common magic methods you can use in Django models to customize
+ the behavior of your model instances. Depending on your specific use case, you may choose to implement 
+ one or more of these methods to tailor your models to your application's needs.
+ 
+ Admin Page:
+ 
+ In Django, you can register your models with the admin site to enable a user-friendly web interface for managing your database records. 
+ To do this, you'll typically create an admin.py file within your app's directory and register your models using the `admin.site.register()` function. 
+ Here's how you can register a model with the admin site:
+
+1. Create an `admin.py` file within your app's directory if it doesn't already exist.
+
+2. Import your model and the `admin` module at the beginning of the `admin.py` file:
+
+```python
+from django.contrib import admin
+from .models import YourModel  # Replace YourModel with the name of your model
+```
+
+3. Register your model using the `admin.site.register()` function. Pass your model class as an argument to this function.
+
+```python
+admin.site.register(YourModel)  # Replace YourModel with the name of your model
+```
+
+Here's a complete example of registering a model in an `admin.py` file:
+
+```python
+from django.contrib import admin
+from .models import YourModel  # Replace YourModel with the name of your model
+
+admin.site.register(YourModel)  # Register your model with the admin site
+```
+
+Once you've registered your model, you can access and manage its records through the Django admin interface by running your 
+Django development server and navigating to the admin URL (typically `/admin/`). You will need to log in with admin credentials to 
+access the admin interface.
+
+In the admin interface, you can perform various operations such as creating, reading, updating, and deleting model instances. 
+The admin interface is highly customizable, and you can further customize it by creating admin classes for your models, 
+allowing you to control how model records are displayed and edited in the admin interface.
+
+
+In Django, you can customize the list display for a model in the admin panel by using the `list_display` attribute in the corresponding 
+admin class. This allows you to specify which fields should be displayed in the list view for that particular model.
+
+Here's an example of how to use `list_display`:
+
+1. Create an `admin.py` file within your app's directory if it doesn't already exist.
+
+2. Import your model, the `admin` module, and any related models you might need.
+
+```python
+from django.contrib import admin
+from .models import YourModel  # Replace YourModel with the name of your model
+```
+
+3. Define an admin class for your model, if you haven't already. If you don't define a custom admin class, Django will use the default one.
+
+```python
+class YourModelAdmin(admin.ModelAdmin):
+    pass  # You can add more customization here later
+```
+
+4. Set the `list_display` attribute in your custom admin class. This should be a tuple containing the field names
+ you want to display in the list view.
+
+```python
+class YourModelAdmin(admin.ModelAdmin):
+    list_display = ('field1', 'field2', 'field3')  # Replace field1, field2, field3 with your actual field names
+
+    # Optionally, you can add more customization here
+```
+
+Here's an example with an actual model and fields:
+
+```python
+from django.contrib import admin
+from .models import Product
+
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ('name', 'price', 'quantity')
+
+admin.site.register(Product, ProductAdmin)
+```
+
+In this example, the `ProductAdmin` class customizes the admin interface for the `Product` model. The `list_display` attribute specifies that 
+the 'name', 'price', and 'quantity' fields should be displayed in the list view.
+
+Once you've made these changes and registered your model with the admin site, you should see the specified fields displayed in 
+the list view when you access the model through the Django admin interface.
+
+In Django admin, the `list_filter` attribute allows you to add filtering options to the right sidebar of the list view for a specific model. These filtering options help users narrow down the list of records displayed based on the values of specific fields. Here's how to use `list_filter` in the Django admin panel:
+
+1. Open the `admin.py` file of your app where you've registered your model with the admin site.
+
+2. Import the necessary modules, including your model and the `admin` module:
+
+   ```python
+   from django.contrib import admin
+   from .models import YourModel  # Replace YourModel with the name of your model
+   ```
+
+3. Define an admin class for your model if you haven't already:
+
+   ```python
+   class YourModelAdmin(admin.ModelAdmin):
+       pass  # You can add more customization here later
+   ```
+
+4. Set the `list_filter` attribute in your custom admin class. This should be a tuple containing the field names you want to use for filtering:
+
+   ```python
+   class YourModelAdmin(admin.ModelAdmin):
+       list_filter = ('field1', 'field2', 'field3')  # Replace field1, field2, field3 with your actual field names
+
+       # Optionally, you can add more customization here
+   ```
+
+   Here's an example with an actual model and fields:
+
+   ```python
+   from django.contrib import admin
+   from .models import Product
+
+   class ProductAdmin(admin.ModelAdmin):
+       list_filter = ('category', 'manufacturer')
+
+   admin.site.register(Product, ProductAdmin)
+   ```
+
+   In this example, the `list_filter` attribute specifies that you want to filter the list of products based on the 'category' and 'manufacturer' fields.
+
+5. Register your model with the custom admin class:
+
+   ```python
+   admin.site.register(YourModel, YourModelAdmin)
+   ```
+
+   If you've already registered your model without a custom admin class, you can replace the registration line with the one above.
+
+Once you've configured the `list_filter` attribute and registered your model with the custom admin class, you can access the Django admin
+ interface and navigate to the list view of your model. You'll see the filtering options in the right sidebar, allowing users to filter records 
+ based on the specified fields. This can be particularly useful for quickly locating specific records when dealing with a large dataset.
+ 
+ To display a foreign key model's name in the list display of the Django admin, you can define a custom method in your model admin class that 
+ accesses the related model's fields and returns the desired display value. Then, you can include this custom method in the `list_display` attribute.
+ Here's how to do it:
+
+Let's assume you have two models, `Author` and `Book`, where `Book` has a foreign key to `Author`. You want to display the author's 
+name in the list display of the `Book` model in the Django admin:
+
+```python
+from django.contrib import admin
+from .models import Author, Book  # Import your models
+
+class BookAdmin(admin.ModelAdmin):
+    list_display = ('title', 'get_author_name', 'published_date')  # Include 'get_author_name'
+
+    def get_author_name(self, obj):
+        return obj.author.name if obj.author else "N/A"  # Replace 'author' with the actual ForeignKey field name
+
+    get_author_name.short_description = 'Author Name'  # Custom column header name
+
+admin.site.register(Author)
+admin.site.register(Book, BookAdmin)
+```
+
+In this example:
+
+1. We define a custom method `get_author_name` that takes an object (`obj`), representing a `Book` instance.
+
+2. Inside `get_author_name`, we check if the `Book` instance has an associated author (`obj.author`). If it does, we access the author's `
+name` field; otherwise, we return "N/A."
+
+3. We include `get_author_name` in the `list_display` attribute of the `BookAdmin` class.
+
+4. We also set a custom column header name for the `get_author_name` column using `get_author_name.short_description`.
+
+Now, when you view the list of books in the Django admin, the 'Author Name' column will display the names of the associated authors 
+or "N/A" if there is no associated author.
+
+In Django admin, you can use the `list_filter` attribute in your model's admin class to enable filtering of records based on the fields of related models, 
+including foreign key fields. This feature is helpful when you want to filter records in the admin interface based on related model attributes.
+ Here's how you can set up `list_filter` for foreign key models:
+
+Let's assume you have two models, `Author` and `Book`, where `Book` has a foreign key to `Author`. You want to filter books by the author's name in the Django admin:
+
+```python
+from django.contrib import admin
+from .models import Author, Book  # Import your models
+
+class BookAdmin(admin.ModelAdmin):
+    list_display = ('title', 'author', 'published_date')
+    list_filter = ('author__name',)  # Use the double underscore to traverse the foreign key relationship
+
+admin.site.register(Author)
+admin.site.register(Book, BookAdmin)
+```
+
+In this example:
+
+1. We define a custom admin class for the `Book` model, `BookAdmin`.
+
+2. In the `list_filter` attribute, we specify `'author__name'` to filter books by the name of the associated author. The double underscore (`__`)
+ is used to traverse the foreign key relationship from `Book` to `Author` and access the `name` field of the author.
+
+Now, when you view the list of books in the Django admin, you will see a filter sidebar that allows you to filter books by the name of the 
+associated author. This makes it easy to narrow down the list of books based on the attributes of related models.
+
+In Django admin, the `fieldsets` attribute allows you to group fields within a model's edit form into sections, making the form more organized and 
+user-friendly. You can use `fieldsets` to create collapsible sections in the admin form and control the order in which fields are displayed. 
+Here's how to use `fieldsets` in a Django admin class:
+
+```python
+from django.contrib import admin
+from .models import YourModel  # Replace YourModel with the name of your model
+
+class YourModelAdmin(admin.ModelAdmin):
+    fieldsets = (
+        ('Section 1', {
+            'fields': ('field1', 'field2'),
+            'description': 'Description for Section 1',
+        }),
+        ('Section 2', {
+            'fields': ('field3', 'field4'),
+            'classes': ('collapse',),  # Add 'collapse' to make the section collapsible
+        }),
+    )
+
+admin.site.register(YourModel, YourModelAdmin)
+```
+
+In this example:
+
+1. We define a custom admin class, `YourModelAdmin`, for the `YourModel` model.
+
+2. The `fieldsets` attribute is used to specify the sections within the edit form. Each section is defined as a tuple containing two elements:
+
+   - The first element is a string that serves as the section title.
+   - The second element is a dictionary that contains configuration options for the section.
+
+3. Inside the dictionary, you can use the `'fields'` key to specify the fields to include in the section. You can list the field names in the order you want them to appear.
+
+4. You can also include a `'description'` key to provide a description or additional information for the section.
+
+5. To make a section collapsible, you can add the `'classes'` key and set its value to `('collapse',)` as shown in 'Section 2'.
+
+Now, when you edit a record in the Django admin for `YourModel`, you'll see the fields grouped into sections, with the option to collapse or expand sections as needed. 
+This helps organize the form and improves the user experience, especially for models with a large number of fields.
+
+
+3.CREATING THE SUPERUSER:
+
+In Django, you can create a superuser, which is an administrative user with access to the Django admin panel and administrative privileges 
+for managing your application. To create a superuser, follow these steps:
+
+1. Open a command prompt or terminal.
+
+2. Navigate to the root directory of your Django project (the directory containing `manage.py`).
+
+3. Run the following command:
+
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+4. You will be prompted to enter the following information for the superuser:
+
+   - Username: The desired username for the superuser.
+   - Email address: The email address associated with the superuser (optional).
+   - Password: The password for the superuser. The password will not be displayed on the screen for security reasons. Just type it and press Enter.
+   - Password (again): Confirm the password by typing it again.
+
+   Here's an example of what the prompt might look like:
+
+   ```
+   Username (leave blank to use 'your_username'): admin
+   Email address: admin@example.com
+   Password:
+   Password (again):
+   ```
+
+5. After you've provided the required information, the superuser account will be created, and you'll receive a confirmation message that the 
+superuser was successfully created.
+
+6. To access the Django admin panel, run your development server using the following command:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+7. Open a web browser and navigate to the Django admin panel URL, which is usually `http://localhost:8000/admin/`. Replace
+ `localhost:8000` with the appropriate host and port if you're running the development server on a different host or port.
+
+8. Log in with the superuser credentials you just created (username and password).
+
+You will now have access to the Django admin panel with administrative privileges. From there, you can manage your application's data,
+ including creating, updating, and deleting records in the database.
+ 
+Override the AbstractUser model to change the field for createsuperuser model:
+
+To override the `AbstractUser` model in Django, you'll need to follow these steps:
+
+1. **Create a Custom User Model**:
+
+   NOTE:if we want to modify default user model. we have to create new django project and then app in the app model do the changes
+   then for the first time we have to " python manage.py makemigrations" and " python manage.py migrate" for the first time for those
+   projects then only it will work-- for the old projects it won't  work which we alredy runned those commands we can't do this we will
+   get laze reference error from the log entry model like this
+   """
+   ValueError: The field admin.LogEntry.user was declared with a lazy reference to 'app1.customuser', but app 'app1' doesn't provide model 'customuser'."""
+
+   In `models.py`, import the necessary modules:
+
+   ```python
+   from django.contrib.auth.models import AbstractUser, BaseUserManager
+   from django.db import models
+   ```
+
+   Create a custom manager class. This step is optional, but it allows you to add custom methods for creating users.
+
+   ```python
+   class CustomUserManager(BaseUserManager):
+       def create_user(self, email, password=None, **extra_fields):
+           if not email:
+               raise ValueError('The Email field must be set')
+           email = self.normalize_email(email)
+           user = self.model(email=email, **extra_fields)
+           user.set_password(password)
+           user.save(using=self._db)
+           return user
+
+       def create_superuser(self, email, password=None, **extra_fields):
+           extra_fields.setdefault('is_staff', True)
+           extra_fields.setdefault('is_superuser', True)
+
+           if extra_fields.get('is_staff') is not True:
+               raise ValueError('Superuser must have is_staff=True.')
+           if extra_fields.get('is_superuser') is not True:
+               raise ValueError('Superuser must have is_superuser=True.')
+
+           return self.create_user(email, password, **extra_fields)
+   ```
+
+   Create a custom user model class by subclassing `AbstractUser`:
+
+   ```python
+   class CustomUser(AbstractUser):
+       email = models.EmailField(unique=True)
+       # Add any additional fields you want here
+
+       # Override the username field to use email for authentication
+       username = None
+       USERNAME_FIELD = 'email'
+       REQUIRED_FIELDS = []
+
+       objects = CustomUserManager()
+
+       def __str__(self):
+           return self.email
+   ```
+
+   In this example, we've created a custom user model called `CustomUser` that overrides the `email` field to be unique and uses it as 
+   the `USERNAME_FIELD` for authentication. You can also add any additional fields you need.
+
+2. **Update Settings**:
+
+   In your project's `settings.py`, add the path to your custom user model to the `AUTH_USER_MODEL` setting:
+
+   ```python
+   AUTH_USER_MODEL = 'your_app.CustomUser'
+   ```
+
+   Replace `your_app` with the name of the app where you defined the custom user model.
+
+3. **Create and Apply Migrations**:
+
+   Run the following commands to create and apply migrations:
+
+   ```bash
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+
+4. **Update Existing Code**:
+
+   If you've already been using the default `User` model and have foreign keys or references to it in your code, you'll need to update those to use your custom user model.
+ 
+#API for USER CRUD:
+#serialization data
+#serializer.py in user app
+
+from rest_framework.serializers import ModelSerializer
+from .models import CustomUser
+
+class UserSerializer(ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ('email', 'password')
+    def create(self, validated_data):
+        print(validated_data)
+        user = CustomUser(
+            email=validated_data["email"],
+            password=validated_data["password"]
+        )
+        user.set_password(validated_data["password"])
+        user.save()
+        return user
+	
+views.py:
+
+from .serializer import UserSerializer
+from rest_framework.response import Response
+
+@api_view(["GET", "POST"])
+def user_create(request):
+    if request.method == "POST":
+        serializer = UserSerializer(data=request.data)
+        if serializer.is_valid():
+            user=serializer.save()
+            return Response({ "email": user.email}, status=status.HTTP_201_CREATED)
+
+@api_view(["GET", "POST
+
+With these steps completed, you have successfully overridden the `AbstractUser` model to create your own custom user model in Django.
+
+#Authentication from DRF (Token Authentication)
+step1:=> once after we created out own model of user each user records gets created we take that as a signal and generate token for each user
+
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from rest_framework.authtoken.models import Token
+
+@receiver(post_save, sender=CustomUser)
+def create_auth_token(sender, instance=None, created=False, **kwargs):
+    if created:
+        Token.objects.create(user=instance)
+	
+step2:create serializer which serializing our user creation part
+
+serializer.py:
+
+from rest_framework.serializers import ModelSerializer
+from .models import CustomUser
+
+class UserSerializer(ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ('email', 'password')
+    def create(self, validated_data):
+        print(validated_data)
+        user = CustomUser(
+            email=validated_data["email"],
+            password=validated_data["password"]
+        )
+        user.set_password(validated_data["password"])
+        user.save()
+        return user
+
+
+step3: we created a user create  view and loginview:
+
+views.py:
+from rest_framework.views import APIView
+from django.views.decorators.csrf import csrf_exempt
+
+@api_view(["GET", "POST"])
+def user_create(request):
+    if request.method == "POST":
+        serializer = UserSerializer(data=request.data)
+        if serializer.is_valid():
+            user=serializer.save()
+            return Response({ "email": user.email}, status=status.HTTP_201_CREATED)
+@csrf_exempt
+@api_view(["GET", "POST"])
+def login_view(request):
+    if request.method == 'POST':
+        data = request.data
+        user = authenticate(request, email=data['email'], password=data['password'])
+        user_data = {}
+        if user is not None:
+            login(request, user)
+            user=CustomUser.objects.get(email=data['email'])
+            user_data = Token.objects.filter(user=user).values()
+            return Response(user_data)
+        else:
+            user_data['message'] = "login failed"
+            return Response(user_data, status=status.HTTP_401_UNAUTHORIZED)
+Note:this login view authenticate the user and return the respective token for the user
+step4: in settings.py add the 
+"
+INSTALLED_APPS = [
+	.
+	.
+   'rest_framework',
+    'rest_framework.authtoken',
+]
+"
+step5:in your middleware list check 
+
+ "django.contrib.auth.middleware.AuthenticationMiddleware","
+"
+"""add this also in the settings.py'''''
+""
+AUTHENTICATION_CLASSES = [
+    'rest_framework.authentication.TokenAuthentication',
+]
+"""
+step5: create some authenticated view like as follows:
+
+
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def authenticated_message(request):
+    return Response({"message":"this is the authenticated message by token authentication"})
+
+class ProtectedView(APIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response({'message': 'You are authenticated!'})
+		
+step:6: create the urls for the authenticated views and while calling use the token which login api returns in the 
+postman "Headers" part add a "Key" called "Authorization" add the value for it "Token <Your token>" for ex:"Token c5ccfc78aa3fc116d51e27ffbf96e4345280cd38"
+
+
+Forms and  Generic Views:
+
+Django provides a powerful feature called "generic views" to simplify the development of common web patterns. Generic views are pre-built views
+ that handle common tasks such as displaying a list of objects, displaying a detail view of an object, handling form submissions, and more.
+ 
+Here are some of the commonly used generic views in Django:
+
+ListView: This view is used to display a list of objects from a model. It renders a template and passes a queryset of objects 
+to the template for rendering.
+
+from django.views.generic import ListView
+from .models import YourModel
+
+class YourModelListView(ListView):
+    model = YourModel
+    template_name = 'your_app/your_model_list.html'
+    context_object_name = 'object_list'  # Name of the variable to use in the template
+
+
+class Persondetails(ListView):
+    template_name = "person.html"
+    context_object_name = 'data'
+    def get_queryset(self):
+        data = Person.objects.all().first()
+        print(data.name)
+        return data
+		
+DetailView: This view is used to display the details of a single object from a model.
+
+from django.views.generic import DetailView
+from .models import YourModel
+
+class YourModelDetailView(DetailView):
+    model = YourModel
+    template_name = 'your_app/your_model_detail.html'
+    context_object_name = 'object'  # Name of the variable to use in the template
+
+
+CreateView: This view is used to display a form for creating a new object and handling the form submission.
+
+from django.views.generic import CreateView
+from .models import YourModel
+
+class YourModelCreateView(CreateView):
+    model = YourModel
+    template_name = 'your_app/your_model_form.html'
+    fields = ['field1', 'field2']  # Fields to display in the form
+
+
+UpdateView: Similar to CreateView, but used for updating existing objects.
+
+from django.views.generic import UpdateView
+from .models import YourModel
+
+class YourModelUpdateView(UpdateView):
+    model = YourModel
+    template_name = 'your_app/your_model_form.html'
+    fields = ['field1', 'field2']  # Fields to display in the form
+
+
+DeleteView: This view is used for deleting an object.
+
+
+from django.views.generic import DeleteView
+from .models import YourModel
+
+class YourModelDeleteView(DeleteView):
+    model = YourModel
+    template_name = 'your_app/your_model_confirm_delete.html'
+    success_url = '/success_url/'  # URL to redirect after successful deletion
+
+
+#restframework api views:
+
+The core of this functionality is the api_view decorator, which takes a list of HTTP methods that your view should respond to. 
+For example, this is how you would write a very simple view that just manually returns some data:
+
+
+from django.shortcuts import render
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .models import student
+
+# Create your views here.
+
+@api_view(['POST','GET','PUT'])
+def studentview(request):
+    if request.method =='GET':
+        data = student.objects.all().values()
+        print(type(data))
+        return Response({'status':True,'student_data':data})
+    if request.method =='POST':
+        data = request.data
+        print(data)
+        student.objects.create(
+            name = data['name'],
+            student_id = data['student_id'],
+            grade_desc = data["grade_desc"]
+        )
+        return Response({'status':'in progress'})
+		
+
+API policy decorators
+To override the default settings, REST framework provides a set of additional decorators which can be added to your views.
+ These must come after (below) the @api_view decorator. For example, to create a view that uses a throttle to ensure it 
+ can only be called once per day by a particular user, use the @throttle_classes decorator, passing a list of throttle classes:
+
+
+from rest_framework.decorators import api_view, throttle_classes
+from rest_framework.throttling import UserRateThrottle
+
+class OncePerDayUserThrottle(UserRateThrottle):
+    rate = '1/day'
+
+@api_view(['GET'])
+@throttle_classes([OncePerDayUserThrottle])
+def view(request):
+    return Response({"message": "Hello for today! See you tomorrow!"})
+	
+
+#Getting the data from HTML file in Django:
+================================
+In Django, you can use the built-in HttpRequest object to access data sent from the client, such as form submissions or query parameters. Here's a simple example of how you can get data from an HTML form in Django:
+
+Let's assume you have a basic HTML form in your template (`templates/myform.html`):
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Form</title>
+</head>
+<body>
+    <form method="post" action="{% url 'process_form' %}">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+
+
+In your `views.py` file, you can handle the form submission:
+
+
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def my_form(request):
+    return render(request, 'myform.html')
+
+def process_form(request):
+    if request.method == 'POST':
+        # Get data from the form
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        # Do something with the data (e.g., save to database)
+        # For simplicity, let's just print the data for now
+        print(f'Username: {username}, Password: {password}')
+
+        return HttpResponse('Form submitted successfully!')
+    else:
+        return HttpResponse('Invalid request method')
+```
+
+In your `urls.py` file, you need to set up the URL patterns:
+
+```python
+from django.urls import path
+from .views import my_form, process_form
+
+urlpatterns = [
+    path('myform/', my_form, name='my_form'),
+    path('process_form/', process_form, name='process_form'),
+]
+```
+
+Make sure to include these URLs in your main `urls.py` file.
+
+This is a basic example, and in a real-world scenario, you would probably want to validate the form data, handle errors, 
+and possibly redirect the user to another page upon successful form submission. Additionally, 
+consider using Django forms for more advanced form handling and validation.
+
+
+
+In Django REST framework (DRF), the @authentication_classes decorator is used to specify the authentication classes
+ that should be used to authenticate incoming requests for a view or viewset. Authentication classes are responsible for 
+ verifying the identity of users or clients making requests to your API.
+
+Here's how you can use the @authentication_classes decorator in DRF:
+
+python
+Copy code
+from rest_framework.decorators import authentication_classes
+from rest_framework.authentication import BasicAuthentication, SessionAuthentication
+from rest_framework.views import APIView
+from rest_framework.response import Response
+
+@authentication_classes([BasicAuthentication, SessionAuthentication])
+class MyAuthenticatedAPIView(APIView):
+    def get(self, request):
+        # Access the authenticated user
+        user = request.user
+        # Perform actions for authenticated users
+        return Response({'message': f'Hello, {user.username}!'})
+		
+		
+#filtering required values in a viewset:
+
+
+class demoApiview(APIView):
+    def get(self, request):
+        product_data=Product.objects.all().values("id","name","price","desc","rating","offer", "org_email", "org_website")
+        return Response({"status":True,"data":product_data})
+    def post(self, request):
+        print(request.data)
+        data=request.data
+        Product.objects.create(
+            name=data['name'],
+            price=data["price"],
+            desc=data["desc"],
+            rating=data["rating"],
+            offer=data["offer"],
+            org_email=data["org_email"],
+            org_website=data["org_website"]
+
+        )
+        return Response({"status":"data posted successfully"})
+
+#api endpoing with ids
+in urls will be like 
+" http://localhost:8080/app1/updateview/3":
+
+views.py:
+=======
+
+class productUpdate(APIView):
+    def put(self,request,id):
+        product_instance=Product.objects.get(id=id)
+        data=request.data
+        product_instance.name=data.get('name', product_instance.name)
+        product_instance.desc = data.get('desc', product_instance.desc)
+        product_instance.price = data.get('price', product_instance.price)
+        product_instance.rating = data.get('rating', product_instance.rating)
+        product_instance.offer = data.get('offer', product_instance.offer)
+        product_instance.org_email = data.get('org_email', product_instance.org_email)
+        product_instance.org_website = data.get('org_website', product_instance.org_website)
+        product_instance.save()
+
+        return Response({"status": "data updated successfully"})		
+
+#regular expression way approach url with "re_path":
+
+serializers.py:
+==========
+
+from rest_framework.serializers import ModelSerializer
+from .models import Product
+
+class ProductSerializer(ModelSerializer):
+    class Meta:
+        model = Product
+        fields = "__all__"
+
+
+views.py:
+=======
+
+from .serializer import ProductSerializer
+
+from rest_framework import generics
+
+class genProduct(generics.ListAPIView):
+    serializer_class = ProductSerializer
+
+    def get_queryset(self):
+        product_data = Product.objects.filter(name__icontains=self.kwargs["Productsearch"])
+        return product_data
+
+
+urls.py:
+from .views import genProduct
+
+urlpatterns = [
+    re_path("^generics/(?P<Productsearch>.+)/$",genProduct.as_view())
+]
+
+and the url will be like  for ex:" http://localhost:8080/app1/generics/viv"
+
+#to implement create and update and a foreignkey related  crud operations we want to do based on the one  model:
+
+in this following example product model needs a bunch of images for that we created a seperate image model so that 
+we can insert how many numbers of images that we want to insert we can insert so when the user post Product related
+details we have to receive the images also  and create that's what we did in the "create" part of the serializer and in the 
+update part we have to receive the images id that images which needs to be deleted and also we have to generate the 
+new images at the same time multiple images explained in the "update" part of the serializer
+
+Models.py:
+=========
+
+from django.db import models
+from django.contrib.auth.models import AbstractUser,BaseUserManager
+
+# Create your models here.
+class Product(models.Model):
+    name = models.CharField(max_length=80,null=True)
+    price = models.IntegerField(null=True)
+    desc= models.TextField(help_text='product description goes here', null=True)
+    rating = models.FloatField(default=0,null=True)
+    created = models.DateField(auto_now=True)
+    offer = models.BooleanField(default=False)
+    org_email = models.EmailField(null=True)
+    org_website = models.URLField(null=True)
+    def __str__(self):
+        return self.name
+    @property
+    def detail(self):
+        return self.name+'company'
+
+    @property
+    def deduct(self):
+        if self.offer:
+            return self.price-3000
+        else:
+            return self.price
+
+    def save(self,*args,**kwargs):
+        self.price=self.price-1000
+        self.offer=True
+        super(Product,self).save(*args,**kwargs)
+
+class ProductImage(models.Model):
+    product_id = models.ForeignKey(Product, on_delete=models.CASCADE)
+    image=models.FileField(upload_to="product_images")
+
+serializers.py:
+==========
+
+from rest_framework.serializers import ModelSerializer
+from .models import Product, ProductImage
+from rest_framework import serializers
+
+
+class ProductCreateSerializer(ModelSerializer):
+    prod_images= serializers.SerializerMethodField()
+
+    def get_prod_images(self,obj):
+        image_data= ProductImage.objects.filter(product_id=obj.id).values()
+        return image_data
+    class Meta:
+        model= Product
+        fields= "__all__"
+    def create(self, validated_data):
+        prod_image=self.context.get("view").request.FILES
+        product_instance=Product.objects.create(
+            name = validated_data["name"],
+            price=validated_data["price"],
+            desc=validated_data["desc"],
+            rating=validated_data["rating"],
+            offer=validated_data["offer"],
+            org_email=validated_data["org_email"],
+            org_website=validated_data["org_website"]
+
+        )
+        for images in prod_image.getlist('prod_images'):
+            ProductImage.objects.create(product_id=product_instance, image=images)
+        return product_instance
+
+    def update(self, instance, validated_data):
+        image_datas = self.context.get("view").request.FILES
+        #getting the images id which needs to be deleted
+        image_id = self.context["request"].data.get("prod_images_id")
+        delete_image_ids=[]
+        if image_id:
+            extract_ids = image_id.replace("[",'').replace("]",'').replace(" ",'').split(',')
+            for delete_id in extract_ids:
+                delete_image_ids.append(int(delete_id))
+
+        instance.name = validated_data.get("name", instance.name)
+        instance.price = validated_data.get("price", instance.price)
+        instance.desc = validated_data.get("desc", instance.desc)
+        instance.rating = validated_data.get("rating", instance.rating)
+        instance.offer = validated_data.get("offer", instance.offer)
+        instance.org_email = validated_data.get("org_email", instance.org_email)
+        instance.org_website = validated_data.get("org_website", instance.org_website)
+        instance.save()
+
+        for images in image_datas.getlist('prod_images'):
+            ProductImage.objects.create(product_id=instance, image=images)
+
+        #delete the images by mentioned ids
+        if delete_image_ids:
+            ProductImage.objects.filter(product_id=instance, id__in=delete_image_ids).delete()
+
+        return  instance
+
+views.py:
+=======
+
+from rest_framework.viewsets import ModelViewSet
+
+class ProdCreateUpdate(ModelViewSet):
+    serializer_class = ProductCreateSerializer
+    queryset = Product.objects.all()
+	
+
+urls.py:
+=====
+
+from rest_framework.routers import DefaultRouter
+from .views import ProdCreateUpdate
+
+router=DefaultRouter()
+router.register("prodcreate",ProdCreateUpdate)
+
+
+urlpatterns = [
+    path('crud',include(router.urls)),
+]
+
+in this part when we post the data from the postman we have to be careful with the keywords when we try to pass the images follow the keyword
+"prod_images" and we try to delete some in the update part use the "prod_images_id" for the images that needs to be deleted
+
+
+#Adding extra paths for the same api:
+for a view set (ModelViewset) we can add action extra so that if we filter a particular record on the Model following that record id we can call those 
+url_path to get the  datas so in the following example from the "Product" table we extract all the products which has more than 3 rating:
+
+views.py:
+=======
+
+from rest_framework.decorators import action
+
+class ProductView(ModelViewSet):
+    serializer_class = ProductSerializer
+    queryset = Product.objects.all()
+
+    @action(detail=True,methods=["get"],url_path='top-rated',)
+    #getting the related product based on the rating recommendations
+    @csrf_exempt
+    def top_rated(self,request, *args,**kwargs):
+        print(self.get_object())
+        top_rated = Product.objects.filter(rating__gte=3).values()
+        #top_rated = ProductSerializer(instance=top_rated, context={"request":request}).data
+
+        return Response({"top_rated":top_rated})
+
+while calling the api should be like "http://localhost:8080/app1/crudproduct/1/top-rated"
+
+
+#Statusses:
+=========
+
+200 OK: The request was successful.
+201 Created: The request has been fulfilled and a new resource has been created.
+204 No Content: The server successfully processed the request but there is no additional content to send.
+
+400 Bad Request: The request cannot be fulfilled due to bad syntax.
+401 Unauthorized: The request requires user authentication.
+403 Forbidden: The server understood the request, but it refuses to authorize it.
+404 Not Found: The requested resource could not be found on the server.
+
+
+500 Internal Server Error: A generic error message returned when an unexpected condition was encountered.
+
+#Mysql Data base Connection:
+
+
+To implement a PUT method in Django for updating an object, you can use either class-based views or function-based views. Here's how to do it using both approaches:
+Clasws based vies
+
+### Using Class-Based Views (CBVs):
+
+1. **Define Your Model**:
+
+   First, you need to have a Django model defined. Here's an example of a simple model:
+
+   ```python
+   from django.db import models
+
+   class MyModel(models.Model):
+       name = models.CharField(max_length=100)
+       description = models.TextField()
+   ```
+
+2. **Create a Class-Based View for PUT**:
+
+   Next, create a class-based view that handles PUT requests for updating an object:
+
+   ```python
+   from django.http import JsonResponse
+   from django.views import View
+   from django.views.decorators.csrf import csrf_exempt
+   import json
+   from .models import MyModel  # Import your model here if needed
+
+   @csrf_exempt  # Use this decorator to disable CSRF protection for this view (only for demonstration purposes)
+   class MyUpdateView(View):
+       def put(self, request, id, *args, **kwargs):
+           try:
+               # Get the existing object by its ID
+               my_object = MyModel.objects.get(pk=id)
+               
+               # Parse JSON data from the request body
+               data = json.loads(request.body)
+               
+               # Update the object with the new data
+               my_object.name = data.get('name', my_object.name)
+               my_object.description = data.get('description', my_object.description)
+               my_object.save()
+               
+               # Return a JSON response
+               response_data = {'message': 'Object updated successfully'}
+               return JsonResponse(response_data, status=200)
+           except MyModel.DoesNotExist:
+               return JsonResponse({'error': 'Object not found'}, status=404)
+           except json.JSONDecodeError:
+               return JsonResponse({'error': 'Invalid JSON data'}, status=400)
+   ```
+
+   In this example, we create a class-based view `MyUpdateView` that inherits from `View`. The `@csrf_exempt` decorator is used to disable CSRF protection for this view (in a production environment, you should enable CSRF protection and ensure proper authentication and authorization).
+
+   Inside the `put` method, we:
+
+   - Retrieve the existing object by its ID.
+   - Parse JSON data from the request body.
+   - Update the object with the new data.
+   - Return a JSON response indicating the success or failure of the operation.
+
+### Using Function-Based Views (FBVs):
+
+Alternatively, you can create a function-based view for handling PUT requests:
+
+```python
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
+from .models import MyModel  # Import your model here if needed
+
+@csrf_exempt  # Use this decorator to disable CSRF protection for this view (only for demonstration purposes)
+def my_update_view(request, id):
+    if request.method == 'PUT':
+        try:
+            # Get the existing object by its ID
+            my_object = MyModel.objects.get(pk=id)
+            
+            # Parse JSON data from the request body
+            data = json.loads(request.body)
+            
+            # Update the object with the new data
+            my_object.name = data.get('name', my_object.name)
+            my_object.description = data.get('description', my_object.description)
+            my_object.save()
+            
+            # Return a JSON response
+            response_data = {'message': 'Object updated successfully'}
+            return JsonResponse(response_data, status=200)
+        except MyModel.DoesNotExist:
+            return JsonResponse({'error': 'Object not found'}, status=404)
+        except json.JSONDecodeError:
+            return JsonResponse({'error': 'Invalid JSON data'}, status=400)
+```
+
+In this example:
+
+- We create a function-based view `my_update_view`.
+- The `@csrf_exempt` decorator is used to disable CSRF protection for this view, but in production, you should use CSRF protection and authentication.
+- We check if the request method is PUT.
+- We retrieve the existing object by its ID, parse JSON data from the request body, update the object with the new data, 
+and return a JSON response indicating the success or failure of the operation.
+
+Remember to configure URL routing to map a URL path to your view, whether you're using class-based or function-based views.
+
+
+
+
+#APIVIEW:
+
+REST framework provides an APIView class, which subclasses Django's View class.
+
+APIView classes are different from regular View classes in the following ways:
+
+Requests passed to the handler methods will be REST framework's Request instances, not Django's HttpRequest instances.
+Handler methods may return REST framework's Response, instead of Django's HttpResponse. The view will manage content 
+negotiation and setting the correct renderer on the response.
+Any APIException exceptions will be caught and mediated into appropriate responses.
+Incoming requests will be authenticated and appropriate permission and/or throttle checks will be run before dispatching the request to the handler method.
+Using the APIView class is pretty much the same as using a regular View class, as usual, the incoming request is
+ dispatched to an appropriate handler method such as .get() or .post(). Additionally, a number of attributes may be set 
+ on the class that control various aspects of the API policy.
+ 
+ 
+GET:
+
+For example:
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import authentication, permissions
+from django.contrib.auth.models import User
+
+class ListUsers(APIView):
+    """
+    View to list all users in the system.
+
+    * Requires token authentication.
+    * Only admin users are able to access this view.
+    """
+    authentication_classes = [authentication.TokenAuthentication]
+    permission_classes = [permissions.IsAdminUser]
+
+    def get(self, request, format=None):
+        """
+        Return a list of all users.
+        """
+        usernames = [user.username for user in User.objects.all()]
+        return Response(usernames)
+
+
+#POST method:
+
+In Django REST framework (DRF), you can create a view that handles HTTP POST requests using the `APIView` class and the `post` method.
+ This allows you to define custom logic for processing incoming POST data and responding accordingly.
+
+Here's an example of how to create a DRF API view with a `post` method:
+
+```python
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+
+class MyPostAPIView(APIView):
+    def post(self, request):
+        # Access the POST data sent in the request
+        data = request.data
+
+        # Perform some processing on the data (e.g., save it to the database)
+        # For demonstration purposes, let's assume we're saving it to a model
+
+        # Assuming you have a model called MyModel
+        from .models import MyModel
+
+        try:
+            # Create a new instance of MyModel with the POST data
+            my_model_instance = MyModel(**data)
+            my_model_instance.save()
+
+            # Respond with a success message or the newly created object
+            return Response({'message': 'Data saved successfully'}, status=status.HTTP_201_CREATED)
+        except Exception as e:
+            # Handle any exceptions, such as validation errors
+            return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+```
+
+In this example, the `MyPostAPIView` class defines a `post` method that handles POST requests. It accesses the data sent in 
+the request using `request.data`. You can perform custom processing on the data, such as saving it to a database, validating it, 
+or performing any other necessary actions.
+
+Inside the `post` method, you can raise HTTP status codes to indicate the result of the POST operation. In this case, we use 
+`status.HTTP_201_CREATED` 
+to indicate a successful creation, and `status.HTTP_400_BAD_REQUEST` to indicate a failure.
+
+You can customize this view further by adding validation, authentication, permission checks, and other logic based on your application's requirements.
+
+Don't forget to define appropriate URL routing to map requests to this view. This involves adding an entry to your application's `urls.py` to 
+associate a URL path with the `MyPostAPIView` class.
+
+Creating a POST API view in Django REST framework (DRF) involves defining a view class that handles HTTP POST requests. 
+This view class should inherit from DRF's `APIView` and implement the `post` method to process the incoming data. Below is an example
+ of how to create a simple POST API view in DRF:
+
+```python
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from .models import YourModel  # Import your model here if needed
+from .serializers import YourModelSerializer  # Import your serializer here if needed
+
+class YourPostAPIView(APIView):
+    def post(self, request, format=None):
+        # Deserialize the data sent in the POST request using a serializer
+        serializer = YourModelSerializer(data=request.data)
+
+        # Check if the data is valid
+        if serializer.is_valid():
+            # Save the data to the database
+            serializer.save()
+
+            # Respond with a success message or the created object
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+        # If the data is not valid, respond with an error message
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+```
+
+In this example:
+
+1. We import the necessary DRF classes and modules.
+2. We define a class, `YourPostAPIView`, that inherits from `APIView`.
+3. We implement the `post` method, which is executed when a POST request is made to the view's endpoint.
+4. Inside the `post` method:
+   - We deserialize the data sent in the POST request using a serializer (`YourModelSerializer`). Make sure to replace `YourModelSerializer` with the actual serializer for your model.
+   - We check if the data is valid using `serializer.is_valid()`.
+   - If the data is valid, we save it to the database using `serializer.save()`.
+   - We respond with a success message or the created object if the data was successfully saved.
+   - If the data is not valid, we respond with an error message.
+
+To use this view, you need to define the URL routing for it in your Django project's `urls.py`. Here's an example of how to include the view in your URL patterns:
+
+```python
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # ... other URL patterns ...
+    path('api/your_model/create/', views.YourPostAPIView.as_view(), name='create-your-model'),
+]
+```
+
+Replace `'api/your_model/create/'` with the desired URL path for your POST endpoint.
+
+Ensure that you've defined the appropriate model and serializer for your use case and adjust the view and serializer accordingly. 
+Additionally, consider implementing authentication and permission checks based on your application's requirements.
+
+
+PUT(API View):
+
+
+To implement a PUT method in a Django REST framework (DRF) `APIView`, you can create a custom view class and define the `put` 
+method to handle updates. Here's an example of how to create a DRF `APIView` with a `put` method:
+
+1. **Define Your Serializer and Model**:
+
+   First, define a serializer for your model (assuming you have a model you want to update) and the model itself. Replace `YourModelSerializer` 
+   and `YourModel` with the actual names of your serializer and model.
+
+   ```python
+   from rest_framework import serializers
+   from yourapp.models import YourModel
+
+   class YourModelSerializer(serializers.ModelSerializer):
+       class Meta:
+           model = YourModel
+           fields = '__all__'
+   ```
+
+2. **Create the `APIView` with a `put` Method**:
+
+   Next, create your custom `APIView` class with a `put` method for handling updates. In this example, we assume you have a model named 
+   `YourModel`. Replace `YourModelSerializer` with the actual serializer for your model.
+
+   ```python
+   from rest_framework.views import APIView
+   from rest_framework.response import Response
+   from rest_framework import status
+   from yourapp.models import YourModel
+   from yourapp.serializers import YourModelSerializer
+
+   class YourModelUpdateAPIView(APIView):
+       def put(self, request, pk):
+           try:
+               # Get the object to be updated
+               obj = YourModel.objects.get(pk=pk)
+
+               # Deserialize and validate the updated data
+               serializer = YourModelSerializer(obj, data=request.data)
+
+               if serializer.is_valid():
+                   serializer.save()
+                   return Response(serializer.data, status=status.HTTP_200_OK)
+               else:
+                   return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+           except YourModel.DoesNotExist:
+               return Response({'error': 'Object not found'}, status=status.HTTP_404_NOT_FOUND)
+   ```
+
+   In this example:
+
+   - We create a `YourModelUpdateAPIView` class that inherits from `APIView`.
+   - Inside the `put` method, we retrieve the object to be updated based on the primary key (`pk`) provided in the URL.
+   - We deserialize the updated data using the `YourModelSerializer`.
+   - If the data is valid, we save the object, and if not, we return validation errors.
+   - We handle the case where the object doesn't exist and return a 404 response.
+
+3. **Add a URL Pattern for the View**:
+
+   In your Django project's `urls.py`, define a URL pattern that maps to your `YourModelUpdateAPIView`. Here's an example:
+
+   ```python
+   from django.urls import path
+   from yourapp.views import YourModelUpdateAPIView
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/yourmodel/<int:pk>/', YourModelUpdateAPIView.as_view(), name='yourmodel-update'),
+   ]
+   ```
+
+   This URL pattern includes a variable part (`<int:pk>`) in the URL to capture the primary key of the object to be updated.
+
+That's it! With this setup, you can use a PUT request to the `/api/yourmodel/<pk>/` endpoint to update objects of your model. 
+Adjust the view, serializer, and model names to match your specific application.
+
+
+#DELETE (APIVIEW):
+
+To implement a DELETE method in a Django REST framework (DRF) `APIView`, you can create a custom view class 
+and define the `delete` method to handle object deletion. Here's an example of how to create a DRF `APIView` with a `delete` method:
+
+1. **Define Your Model**:
+
+   First, define the model that you want to delete instances from. Replace `YourModel` with the actual name of your model.
+
+   ```python
+   from django.db import models
+
+   class YourModel(models.Model):
+       name = models.CharField(max_length=100)
+       # Other fields for your model
+   ```
+
+2. **Create the `APIView` with a `delete` Method**:
+
+   Next, create your custom `APIView` class with a `delete` method for handling deletions. In this example, we assume 
+   you have a model named `YourModel`. Replace `YourModel` with the actual name of your model.
+
+   ```python
+   from rest_framework.views import APIView
+   from rest_framework.response import Response
+   from rest_framework import status
+   from yourapp.models import YourModel  # Replace 'yourapp' with the actual app name
+
+   class YourModelDeleteAPIView(APIView):
+       def delete(self, request, pk):
+           try:
+               # Get the object to be deleted
+               obj = YourModel.objects.get(pk=pk)
+
+               # Delete the object
+               obj.delete()
+
+               return Response({'message': 'Object deleted successfully'}, status=status.HTTP_204_NO_CONTENT)
+           except YourModel.DoesNotExist:
+               return Response({'error': 'Object not found'}, status=status.HTTP_404_NOT_FOUND)
+   ```
+
+   In this example:
+
+   - We create a `YourModelDeleteAPIView` class that inherits from `APIView`.
+   - Inside the `delete` method, we retrieve the object to be deleted based on the primary key (`pk`) provided in the URL.
+   - We delete the object using the `delete` method of the model.
+   - We handle the case where the object doesn't exist and return a 404 response.
+
+3. **Add a URL Pattern for the View**:
+
+   In your Django project's `urls.py`, define a URL pattern that maps to your `YourModelDeleteAPIView`. Here's an example:
+
+   ```python
+   from django.urls import path
+   from yourapp.views import YourModelDeleteAPIView
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/yourmodel/<int:pk>/', YourModelDeleteAPIView.as_view(), name='yourmodel-delete'),
+   ]
+   ```
+
+   This URL pattern includes a variable part (`<int:pk>`) in the URL to capture the primary key of the object to be deleted.
+
+With this setup, you can use a DELETE request to the `/api/yourmodel/<pk>/` endpoint to delete objects of your model. Adjust the 
+view, model, and app names to match your specific application.
+
+
+OR:simple example
+
+from django.shortcuts import render
+from rest_framework.views import APIView
+from rest_framework.viewsets import ModelViewSet
+from .models import Product, Order
+from rest_framework.response import Response
+from .serializers import OrderSerializers
+from rest_framework.permissions import IsAuthenticated
+
+# Create your views here.
+class ProductView(APIView):
+    def get(self,request,id):
+        product_data = Product.objects.filter(name__icontains=id).values()
+        print(product_data)
+        return Response({'status':True,'data':product_data})
+
+    def post(self, request,id):
+        print(request.data)
+        data = request.data
+        Product.objects.create(**data)
+        return Response({'status': True, 'msg':'data posted successfully'})
+
+    def put(self,request,id):
+        data = request.data
+
+        product_data=Product.objects.get(id = data['id'])
+        print(product_data)
+        product_data.name = data.get('name', product_data.name)
+        product_data.product_id = data.get('product_id', product_data.product_id)
+        product_data.desc = data.get('desc', product_data.desc)
+        product_data.save()
+        return Response({'status': True, 'msg': 'data updated successfully'})
+
+    def delete(self,request,id):
+        print(id)
+        prod_data = Product.objects.get(id=id)
+        print(prod_data)
+        prod_data.delete()
+        return Response({'status': True, 'msg': 'data deleted successfully'})
+
+
+
+#generic restframework apis:
+
+Django REST framework (DRF) provides a set of generic views that simplify the implementation of common patterns for building
+ RESTful APIs. These views are based on Django's class-based views and are designed to perform common actions like listing, 
+ creating, updating, and deleting objects.
+
+Here are some of the generic views provided by DRF:
+
+1. **`ListAPIView`**: This view is used for listing a queryset of objects. It is typically used for read-only endpoints.
+
+2. **`CreateAPIView`**: This view is used for creating new objects. It is typically used for endpoints that support the HTTP POST method.
+
+3. **`RetrieveAPIView`**: This view is used for retrieving a single object based on its primary key. It is typically used for read-only detail views.
+
+4. **`UpdateAPIView`**: This view is used for updating a single object based on its primary key. It is typically used for endpoints that 
+support the HTTP PUT method.
+
+5. **`DestroyAPIView`**: This view is used for deleting a single object based on its primary key. It is typically used for endpoints 
+that support the HTTP DELETE method.
+
+6. **`ListCreateAPIView`**: This view combines the functionality of `ListAPIView` and `CreateAPIView`, making it suitable for endpoints 
+that support both listing and creating objects.
+
+
+To use these generic views, you typically need to specify the queryset of objects to be operated on and the serializer class to serialize
+ the data. Here's an example of using the `ListAPIView`:
+
+```python
+from rest_framework.generics import ListAPIView
+from .models import YourModel
+from .serializers import YourModelSerializer
+
+class YourModelListView(ListAPIView):
+    queryset = YourModel.objects.all()
+    serializer_class = YourModelSerializer
+```
+
+In this example:
+
+- `YourModelListView` is a custom view class that inherits from `ListAPIView`.
+- We specify the `queryset` attribute to define the list of objects to be displayed.
+- We specify the `serializer_class` attribute to define the serializer used to serialize the objects.
+
+You can create similar views for other generic actions like create, retrieve, update, and delete.
+
+By using DRF's generic views, you can quickly create API views that follow RESTful conventions and reduce code duplication in your API implementation.
+
+
+In Django REST framework (DRF), the `CreateAPIView` is a generic view class that simplifies the implementation of creating new 
+objects in your API. This view class is commonly used when you want to provide an endpoint for creating objects, typically 
+using the HTTP POST method.
+
+Here's how to use the `CreateAPIView` in Django:
+
+1. **Define Your Serializer**:
+
+   First, define a serializer class for your model. This serializer specifies how the incoming data should be validated and 
+   how the object should be created from the data. Replace `YourModelSerializer` with the actual name of your serializer.
+
+   ```python
+   from rest_framework import serializers
+   from .models import YourModel
+
+   class YourModelSerializer(serializers.ModelSerializer):
+       class Meta:
+           model = YourModel
+           fields = '__all__'  # Replace with the specific fields you want to include
+   ```
+
+2. **Create a `CreateAPIView`**:
+
+   Next, create a `CreateAPIView` that uses your serializer to handle the creation of objects. In this example, 
+   we assume you have a model named `YourModel`.
+
+   ```python
+   from rest_framework.generics import CreateAPIView
+   from .models import YourModel
+   from .serializers import YourModelSerializer
+
+   class YourModelCreateAPIView(CreateAPIView):
+       queryset = YourModel.objects.all()  # Queryset to specify the target model
+       serializer_class = YourModelSerializer  # Serializer to validate and create objects
+   ```
+
+   In this example:
+
+   - `YourModelCreateAPIView` is a custom view class that inherits from `CreateAPIView`.
+   - We specify the `queryset` attribute to define the queryset of objects from your model.
+   - We specify the `serializer_class` attribute to define the serializer used for validation and object creation.
+
+3. **Configure URL Routing**:
+
+   In your Django project's `urls.py`, map a URL pattern to your `YourModelCreateAPIView` so that clients can access it:
+
+   ```python
+   from django.urls import path
+   from .views import YourModelCreateAPIView
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/yourmodel/create/', YourModelCreateAPIView.as_view(), name='yourmodel-create'),
+   ]
+   ```
+
+   Adjust the URL pattern and endpoint to match your API's structure.
+
+With this setup, you can use the `/api/yourmodel/create/` endpoint to create new objects of `YourModel` by sending a POST
+ request with the appropriate data. The view will use the specified serializer to validate and create the objects.
+
+Remember to include proper authentication and permission checks, if needed, to secure your view according 
+to your application's requirements.
+
+
+RetriveAPIView:
+
+In Django REST framework (DRF), the `RetrieveAPIView` is a generic view class that simplifies the implementation of 
+retrieving a single object based on its primary key. This view class is typically used when you want to provide an endpoint 
+for fetching the details of a specific object using the HTTP GET method.
+
+Here's how to use the `RetrieveAPIView` in Django:
+
+1. **Define Your Serializer**:
+
+   First, define a serializer class for your model. This serializer specifies how the object should be serialized for the response.
+   Replace `YourModelSerializer` with the actual name of your serializer.
+
+   ```python
+   from rest_framework import serializers
+   from .models import YourModel
+
+   class YourModelSerializer(serializers.ModelSerializer):
+       class Meta:
+           model = YourModel
+           fields = '__all__'  # Replace with the specific fields you want to include
+   ```
+
+2. **Create a `RetrieveAPIView`**:
+
+   Next, create a `RetrieveAPIView` that uses your serializer to retrieve and serialize a single object based on its primary key.
+   In this example, we assume you have a model named `YourModel`.
+
+   ```python
+   from rest_framework.generics import RetrieveAPIView
+   from .models import YourModel
+   from .serializers import YourModelSerializer
+
+   class YourModelRetrieveAPIView(RetrieveAPIView):
+       queryset = YourModel.objects.all()  # Queryset to specify the target model
+       serializer_class = YourModelSerializer  # Serializer to serialize the retrieved object
+   ```
+
+   In this example:
+
+   - `YourModelRetrieveAPIView` is a custom view class that inherits from `RetrieveAPIView`.
+   - We specify the `queryset` attribute to define the queryset of objects from your model.
+   - We specify the `serializer_class` attribute to define the serializer used to serialize the retrieved object.
+
+3. **Configure URL Routing**:
+
+   In your Django project's `urls.py`, map a URL pattern to your `YourModelRetrieveAPIView` so that clients can access it with a specific primary key:
+
+   ```python
+   from django.urls import path
+   from .views import YourModelRetrieveAPIView
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/yourmodel/<int:pk>/', YourModelRetrieveAPIView.as_view(), name='yourmodel-retrieve'),
+   ]
+   ```
+
+   In this URL pattern, `<int:pk>` captures the primary key of the object to be retrieved.
+
+With this setup, you can use endpoints like `/api/yourmodel/1/` to retrieve details of objects of `YourModel` by sending a GET request.
+ The view will use the specified serializer to serialize the retrieved object.
+
+Remember to include proper authentication and permission checks, if needed, to secure your view according to your application's requirements.
+
+UPDATE APIVIEW:
+
+In Django REST framework (DRF), the `UpdateAPIView` is a generic view class that simplifies the implementation of updating a 
+single object based on its primary key. This view class is typically used when you want to provide an endpoint for updating an 
+object using the HTTP PUT method.
+
+Here's how to use the `UpdateAPIView` in Django:
+
+1. **Define Your Serializer**:
+
+   First, define a serializer class for your model. This serializer specifies how the incoming data should be validated and how the object
+   should be updated from the data. Replace `YourModelSerializer` with the actual name of your serializer.
+
+   ```python
+   from rest_framework import serializers
+   from .models import YourModel
+
+   class YourModelSerializer(serializers.ModelSerializer):
+       class Meta:
+           model = YourModel
+           fields = '__all__'  # Replace with the specific fields you want to include
+   ```
+
+2. **Create an `UpdateAPIView`**:
+
+   Next, create an `UpdateAPIView` that uses your serializer to handle the update of a single object based on its primary key. 
+   In this example, we assume you have a model named `YourModel`.
+
+   ```python
+   from rest_framework.generics import UpdateAPIView
+   from .models import YourModel
+   from .serializers import YourModelSerializer
+
+   class YourModelUpdateAPIView(UpdateAPIView):
+       queryset = YourModel.objects.all()  # Queryset to specify the target model
+       serializer_class = YourModelSerializer  # Serializer to validate and update the object
+   ```
+
+   In this example:
+
+   - `YourModelUpdateAPIView` is a custom view class that inherits from `UpdateAPIView`.
+   - We specify the `queryset` attribute to define the queryset of objects from your model.
+   - We specify the `serializer_class` attribute to define the serializer used for validation and object updating.
+
+3. **Configure URL Routing**:
+
+   In your Django project's `urls.py`, map a URL pattern to your `YourModelUpdateAPIView` so that clients can access it with a specific primary key:
+
+   ```python
+   from django.urls import path
+   from .views import YourModelUpdateAPIView
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/yourmodel/<int:pk>/', YourModelUpdateAPIView.as_view(), name='yourmodel-update'),
+   ]
+   ```
+
+   In this URL pattern, `<int:pk>` captures the primary key of the object to be updated.
+
+With this setup, you can use endpoints like `/api/yourmodel/1/` to update objects of `YourModel` by sending a PUT request with the appropriate data.
+The view will use the specified serializer to validate and update the object.
+
+Remember to include proper authentication and permission checks, if needed, to secure your view according to your application's requirements.
+
+In Django REST framework (DRF), the `ListCreateAPIView` is a generic view class that combines the functionality of both listing objects and 
+creating new objects in a single view. This view class is commonly used when you want to provide an endpoint that supports both listing objects 
+and creating new objects using the HTTP GET and POST methods, respectively.
+
+Here's how to use the `ListCreateAPIView` in Django:
+
+1. **Define Your Serializer**:
+
+   First, define a serializer class for your model. This serializer specifies how the incoming data should be validated and how the objects should be serialized for the response. Replace `YourModelSerializer` with the actual name of your serializer.
+
+   ```python
+   from rest_framework import serializers
+   from .models import YourModel
+
+   class YourModelSerializer(serializers.ModelSerializer):
+       class Meta:
+           model = YourModel
+           fields = '__all__'  # Replace with the specific fields you want to include
+   ```
+
+2. **Create a `ListCreateAPIView`**:
+
+   Next, create a `ListCreateAPIView` that uses your serializer to handle both listing objects and creating new objects. In this example, we assume you have a model named `YourModel`.
+
+   ```python
+   from rest_framework.generics import ListCreateAPIView
+   from .models import YourModel
+   from .serializers import YourModelSerializer
+
+   class YourModelListCreateAPIView(ListCreateAPIView):
+       queryset = YourModel.objects.all()  # Queryset to specify the target model
+       serializer_class = YourModelSerializer  # Serializer to validate and serialize objects
+   ```
+
+   In this example:
+
+   - `YourModelListCreateAPIView` is a custom view class that inherits from `ListCreateAPIView`.
+   - We specify the `queryset` attribute to define the queryset of objects from your model.
+   - We specify the `serializer_class` attribute to define the serializer used for validation and object serialization.
+
+3. **Configure URL Routing**:
+
+   In your Django project's `urls.py`, map a URL pattern to your `YourModelListCreateAPIView` so that clients can access it:
+
+   ```python
+   from django.urls import path
+   from .views import YourModelListCreateAPIView
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/yourmodel/', YourModelListCreateAPIView.as_view(), name='yourmodel-list-create'),
+   ]
+   ```
+
+   Adjust the URL pattern and endpoint to match your API's structure.
+
+With this setup, you can use endpoints like `/api/yourmodel/` to list objects of `YourModel` using a GET request and create new 
+objects by sending a POST request with the appropriate data. The view will use the specified serializer to validate and serialize the objects.
+
+Remember to include proper authentication and permission checks, if needed, to secure your view according to your application's requirements.
+
+
+
+Viewsets in django:
+
+Django REST framework (DRF) provides a powerful feature called viewsets, which simplify the creation of views for CRUD 
+(Create, Retrieve, Update, Delete) operations on your Django models. Viewsets are a high-level abstraction that allows you to 
+define the behavior of your API using a single class.
+
+There are two main types of viewsets in DRF:
+
+1. **ModelViewSet**: This viewset class provides a complete set of views for CRUD operations on a Django model.
+ It automatically generates views for list, create, retrieve, update, and delete actions.
+
+2. **ReadOnlyModelViewSet**: This viewset class is similar to ModelViewSet but excludes the create and update actions, 
+making it suitable for read-only views.
+
+Here's how to define and use a viewset in Django:
+
+1. **Define Your Model**:
+
+   First, define your Django model for which you want to create API views. Replace `YourModel` with the actual name of your model.
+
+   ```python
+   from django.db import models
+
+   class YourModel(models.Model):
+       name = models.CharField(max_length=100)
+       description = models.TextField()
+   ```
+
+2. **Define Your Serializer**:
+
+   Create a serializer for your model. The serializer specifies how your model data should be serialized to JSON format and how 
+   incoming data should be validated before creating or updating objects. Replace `YourModelSerializer` with the actual name of your serializer.
+
+   ```python
+   from rest_framework import serializers
+   from .models import YourModel
+
+   class YourModelSerializer(serializers.ModelSerializer):
+       class Meta:
+           model = YourModel
+           fields = '__all__'
+   ```
+
+3. **Create a Viewset**:
+
+   Create a viewset for your model, specifying the queryset, serializer, and any additional configuration you need. Here's an example 
+   using a ModelViewSet:
+
+   ```python
+   from rest_framework import viewsets
+   from .models import YourModel
+   from .serializers import YourModelSerializer
+
+   class YourModelViewSet(viewsets.ModelViewSet):
+       queryset = YourModel.objects.all()
+       serializer_class = YourModelSerializer
+   ```
+
+   In this example, `YourModelViewSet` is a custom viewset class that inherits from `viewsets.ModelViewSet`. We set the `queryset` 
+   attribute to specify the objects to be operated on and the `serializer_class` attribute to specify the serializer to use.
+
+4. **Configure URL Routing**:
+
+   In your Django project's `urls.py`, use DRF's `DefaultRouter` to automatically generate the URL patterns for your viewset:
+
+   ```python
+   from rest_framework.routers import DefaultRouter
+   from .views import YourModelViewSet
+
+   router = DefaultRouter()
+   router.register(r'yourmodels', YourModelViewSet)
+
+   urlpatterns = [
+       # ... other URL patterns ...
+       path('api/', include(router.urls)),
+   ]
+   ```
+
+   In this example, we use `DefaultRouter` to generate URL patterns for our viewset. The `register` method associates the viewset 
+   with a URL pattern. You can specify the URL path (e.g., `'yourmodels'`) and the viewset class (e.g., `YourModelViewSet`).
+
+With this setup, DRF will automatically create the following URL patterns for your viewset:
+
+- `/api/yourmodels/` (GET, POST): List and create objects.
+- `/api/yourmodels/{pk}/` (GET, PUT, PATCH, DELETE): Retrieve, update, and delete objects by primary key.
+
+Viewsets provide a convenient way to create API views in DRF, reducing the amount of code you need to write for common CRUD operations. 
+You can also customize the behavior of viewsets by overriding methods like `get_queryset()` or `perform_create()`, depending on your specific
+ requirements.
+ 
+ 
+ #IsAuthenticated-- authentication in restframework:
+ 
+ first we need to add the authentication classes in installed apps:
+ 
+ 
+	 INSTALLED_APPS = [
+		...,
+		"rest_framework",
+		"rest_framework.authtoken"
+
+	]
+
+needs to be added as well as we need to define the authentication also in the settings.py:
+
+	REST_FRAMEWORK = {
+		'DEFAULT_AUTHENTICATION_CLASSES':('rest_framework.authentication.TokenAuthentication',),
+		'DEFAULT_PERMISSION_CLASSES':('rest_framework.permissions.IsAuthenticated',)
+	}
+
+then we have to do
+	"python manage.py migrate"
+	
+which will create authentication table then we have to add authentication endpoint in our url in project level
+
+	from rest_framework.authtoken import views
+
+	urlpatterns = [
+		path('api-token-auth/',views.obtain_auth_token)
+	]
+	
+then to this endpoint we can pass our payload to get our token:
+
+endpoint: http://localhost:8000/api-token-auth/
+
+payload:
+
+ {
+            
+            "username": "user1",
+            "password": 12345
+            
+        }
+		
+the response will be like:
+
+{
+    "token": "a96ee10eed62491ea3cf7cfdb7f2f8eb6341be31"
+}
+
+
+then our views we can authentication like this:
+not only viewsets any views we can use this authentication:
+
+
+from rest_framework.permissions import IsAuthenticated
+
+
+class OrderView(ModelViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Order.objects.all()
+    serializer_class = OrderSerializers
+	
+
+#custom user login methods:
+
+Creating a login and signup mechanism in Django involves several steps. Django provides built-in authentication views and forms that can be customized to suit your project's needs. Here's a step-by-step guide on how to implement a login and signup mechanism in Django:
+
+1. **Set Up a Django Project**:
+   If you haven't already, create a new Django project using the following command:
+
+   ```
+   django-admin startproject projectname
+   ```
+
+2. **Create a Django App**:
+   Create a new Django app that will handle authentication. Use the following command:
+
+   ```
+   python manage.py startapp authentication
+   ```
+
+3. **Configure Settings**:
+   In your project's settings (`settings.py`), make sure the following settings are configured properly:
+
+   ```python
+   # Add your app to the `INSTALLED_APPS` list.
+   INSTALLED_APPS = [
+       # ...
+       'authentication',
+       'django.contrib.auth',
+       'django.contrib.contenttypes',
+       'django.contrib.sessions',
+       'django.contrib.messages',
+       'django.contrib.staticfiles',
+       # ...
+   ]
+
+   # Set the login URL for authentication
+   LOGIN_URL = 'login'
+
+   # Set the URL to redirect to after a successful login
+   LOGIN_REDIRECT_URL = 'dashboard'
+   ```
+
+4. **Create User Model**:
+   You can use Django's built-in `User` model or create your custom user model by extending the `AbstractBaseUser` class. Here's an example of a custom user model:
+
+   ```python
+   from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+
+   class CustomUserManager(BaseUserManager):
+       def create_user(self, email, password=None, **extra_fields):
+           # Create and save a user with the given email and password
+           if not email:
+               raise ValueError('The Email field must be set')
+           email = self.normalize_email(email)
+           user = self.model(email=email, **extra_fields)
+           user.set_password(password)
+           user.save(using=self._db)
+           return user
+
+       def create_superuser(self, email, password=None, **extra_fields):
+           # Create and save a superuser with the given email and password
+           extra_fields.setdefault('is_staff', True)
+           extra_fields.setdefault('is_superuser', True)
+
+           if extra_fields.get('is_staff') is not True:
+               raise ValueError('Superuser must have is_staff=True.')
+           if extra_fields.get('is_superuser') is not True:
+               raise ValueError('Superuser must have is_superuser=True.')
+
+           return self.create_user(email, password, **extra_fields)
+
+   class CustomUser(AbstractBaseUser):
+       email = models.EmailField(unique=True)
+       first_name = models.CharField(max_length=30)
+       last_name = models.CharField(max_length=30)
+       is_active = models.BooleanField(default=True)
+       is_staff = models.BooleanField(default=False)
+
+       objects = CustomUserManager()
+
+       USERNAME_FIELD = 'email'
+       REQUIRED_FIELDS = ['first_name', 'last_name']
+
+       def __str__(self):
+           return self.email
+   ```
+  
+  
+ #we have to add this in our settings.py:
+ AUTH_USER_MODEL = 'appname.ModelName'
+ ex:
+ AUTH_USER_MODEL = 'user1.CustomUser'
+
+5. **Create Forms**:
+   Create forms for user registration and login. You can use Django's built-in forms or create custom forms if needed.
+
+6. **Create Views**:
+   Define views for user registration and login in your app's `views.py`. You can use Django's built-in views, such as 
+   `LoginView` and `CreateView`, or create custom views using function-based views or class-based views.
+
+7. **Create Templates**:
+   Create HTML templates for user registration and login forms. Customize them as per your project's design requirements.
+
+8. **Define URLs**:
+   Define URL patterns in your app's `urls.py` to route requests to the appropriate views.
+
+9. **Run Migrations**:
+   Run migrations to create the necessary database tables for the user model and other authentication-related tables:
+
+   ```
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+
+10. **Test the Authentication**:
+    Start your Django development server and test the login and signup functionality in your browser.
+
+That's a high-level overview of setting up a login and signup mechanism in Django. Depending on your project's specific requirements, 
+you may need to customize these steps further. Django's documentation is a valuable resource for more detailed information on
+ each of these steps: https://docs.djangoproject.com/en/3.2/topics/auth/
+ 
+#CREATING THE JWT TOKEN
+
+STEP:1: Create the custome user model and add it into the settings.py
+4. **Create User Model**:
+   You can use Django's built-in `User` model or create your custom user model by extending the `AbstractBaseUser` class. Here's an example of a custom user model:
+
+   ```python
+   from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+
+   class CustomUserManager(BaseUserManager):
+       def create_user(self, email, password=None, **extra_fields):
+           # Create and save a user with the given email and password
+           if not email:
+               raise ValueError('The Email field must be set')
+           email = self.normalize_email(email)
+           user = self.model(email=email, **extra_fields)
+           user.set_password(password)
+           user.save(using=self._db)
+           return user
+
+       def create_superuser(self, email, password=None, **extra_fields):
+           # Create and save a superuser with the given email and password
+           extra_fields.setdefault('is_staff', True)
+           extra_fields.setdefault('is_superuser', True)
+
+           if extra_fields.get('is_staff') is not True:
+               raise ValueError('Superuser must have is_staff=True.')
+           if extra_fields.get('is_superuser') is not True:
+               raise ValueError('Superuser must have is_superuser=True.')
+
+           return self.create_user(email, password, **extra_fields)
+
+   class CustomUser(AbstractBaseUser):
+       email = models.EmailField(unique=True)
+       first_name = models.CharField(max_length=30)
+       last_name = models.CharField(max_length=30)
+       is_active = models.BooleanField(default=True)
+       is_staff = models.BooleanField(default=False)
+
+       objects = CustomUserManager()
+
+       USERNAME_FIELD = 'email'
+       REQUIRED_FIELDS = ['first_name', 'last_name']
+
+       def __str__(self):
+           return self.email
+   ```
+  
+  
+ #we have to add this in our settings.py:
+ AUTH_USER_MODEL = 'appname.ModelName'
+ ex:
+ AUTH_USER_MODEL = 'user1.CustomUser'
+
+
+STEP2: add the restframework authe toke in installed apps and its configurations also:
+
+ we need to add the authentication classes in installed apps:
+ 
+ 
+	 INSTALLED_APPS = [
+		...,
+		"rest_framework",
+		"rest_framework.authtoken"
+
+	]
+
+needs to be added as well as we need to define the authentication also in the settings.py:
+
+	REST_FRAMEWORK = {
+		'DEFAULT_AUTHENTICATION_CLASSES':('rest_framework.authentication.TokenAuthentication',),
+		'DEFAULT_PERMISSION_CLASSES':('rest_framework.permissions.IsAuthenticated',)
+	}
+
+then we have to do
+	"python manage.py migrate"
+	
+then in the urls.py:
+
+from django.contrib import admin
+from django.urls import path
+from rest_framework.authtoken import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api-token-auth/', views.obtain_auth_token)
+]
+
+after creating the superuser pass the email and password as pay load like this 
+
+ {
+            
+            "username": "admin@sample.com",
+            "password": 1234
+            
+        }
+		
+	in postman with the endpoint:http://localhost:8000/api-token-auth/
+ and it will give the response like:
+ 
+ {
+    "token": "0600cae90b31d4785530c3b972f8d2a61102af02"
+}
+
+using this as a bearer toke we can access all the views in views.py except
+
+ex:
+
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view,permission_classes
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+
+class userview(APIView):
+    permission_classes = [IsAuthenticated]
+    def get(self,request):
+        return Response({'stats':True})
+		
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def demo(request):
+    return Response({'stats': True})
+		
+in the postman the heares part "Authorization" we have to pass "Token 0600cae90b31d4785530c3b972f8d2a61102af02"
+
+
+Step 3: trying to create client id and client secret for the application where we can encode our details with jwt token
+
+In Django Rest Framework (DRF), you typically don't create a client ID and client secret directly within the framework itself. 
+Instead, you would use an authentication system like OAuth2 or Token Authentication, and client IDs and client secrets are
+ associated with OAuth2 clients or API consumers.
+
+Here are the general steps to create a client ID and client secret for OAuth2 authentication in Django Rest Framework:
+
+Install Required Packages:
+Make sure you have the necessary packages installed, including django-oauth-toolkit if you want to use OAuth2 for authentication. 
+You can install it using pip:
+
+"pip install django-oauth-toolkit"
+
+Configure OAuth2 in Django:
+In your Django project's settings (usually in settings.py), add 'oauth2_provider' to your INSTALLED_APPS:
+
+INSTALLED_APPS = [
+    # ...
+    'oauth2_provider',
+    # ...
+]
+
+Then, configure OAuth2 by adding the necessary settings:
+
+OAUTH2_PROVIDER = {
+    'CLIENT_ID_GENERATOR_CLASS': 'oauth2_provider.generators.ClientIdGenerator',
+    'CLIENT_SECRET_GENERATOR_CLASS': 'oauth2_provider.generators.ClientSecretGenerator',
+}
+
+then we have to create a view which takes the data and generate the client id and client secret like
+in this example:
+
+
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework.authtoken import views
+from oauth2_provider.models import Application
+from .models import CustomUser
+
+@api_view(['POST'])
+def client_details(request):
+    if request.method == "POST":
+        print(request.data)
+        user = CustomUser.objects.get(email = request.data['email'])
+        client, is_create = Application.objects.get_or_create(user=user, client_type=Application.CLIENT_CONFIDENTIAL,authorization_grant_type=Application.GRANT_PASSWORD)
+        print(client.client_id, client.client_secret)
+        return Response({'stats': True,'client_id':client.client_id, 'client_secret':client.client_secret})
+
+
+
+
